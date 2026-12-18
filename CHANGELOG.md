@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/nlemoine/acf-country/compare/v4.0.0...v4.0.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **release:** publish the release once the ZIP is attached ([961e3b1](https://github.com/nlemoine/acf-country/commit/961e3b16ee96b68a1a20ed627fecb06c9ecb4ae0))
+
 ## [4.0.0](https://github.com/nlemoine/acf-country/compare/v3.1.0...v4.0.0) (2026-12-18)
 
 
