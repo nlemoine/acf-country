@@ -43,6 +43,16 @@ Tests use [Mantle Testkit](https://mantle.alley.com/docs/testing) and run agains
 composer test
 ```
 
+Tests of ACF PRO fields (repeater rows in WPGraphQL) are skipped with the free ACF. ACF PRO comes from the [WP Engine Composer repository](https://www.advancedcustomfields.com/resources/installing-acf-pro-with-composer/), declared in `composer.json` but not required, so installs without a license keep working. With a license, add your credentials to `COMPOSER_AUTH` (or an `auth.json` file, ignored by Git), install ACF PRO without committing the change, and run the tests with it:
+
+```bash
+export COMPOSER_AUTH='{"http-basic": {"connect.advancedcustomfields.com": {"username": "<license key>", "password": "<site URL>"}}}'
+composer require --dev --no-update wpengine/advanced-custom-fields-pro:^6 && composer update wpengine/advanced-custom-fields-pro
+composer test:acf-pro
+```
+
+In CI, the "Tests (ACF PRO)" job does the same when the `COMPOSER_AUTH` secret is set, and is skipped otherwise.
+
 ## Coding standards
 
 PHP code follows the [Syde](https://github.com/inpsyde/phpcs) coding standards. PHPCompatibility also checks that the plugin runs on PHP 8.2.

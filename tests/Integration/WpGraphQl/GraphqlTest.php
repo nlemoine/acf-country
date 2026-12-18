@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace n5s\AcfCountry\Tests\Integration\WpGraphQl;
 
+use n5s\AcfCountry\Integration\WpGraphQl;
+use n5s\AcfCountry\Plugin;
 use n5s\AcfCountry\ReturnFormat;
 use n5s\AcfCountry\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -41,9 +43,9 @@ final class GraphqlTest extends TestCase
      */
     public static function returnFormats(): iterable
     {
-        yield 'value' => [ReturnFormat::Value->value];
-        yield 'emoji' => [ReturnFormat::Emoji->value];
-        yield 'array' => [ReturnFormat::Array->value];
+        foreach (ReturnFormat::cases() as $format) {
+            yield $format->value => [$format->value];
+        }
     }
 
     #[DataProvider('returnFormats')]
@@ -95,6 +97,116 @@ final class GraphqlTest extends TestCase
         $this->assertSame('Allemagne', $this->country($this->postWithCountry([], 'DE'))['name'] ?? null);
     }
 
+    /**
+     * @return iterable<string, array{string, mixed}>
+     */
+    public static function formattedRowValues(): iterable
+    {
+        yield 'value' => [ReturnFormat::Value->value, 'FR'];
+        yield 'array' => [ReturnFormat::Array->value, ['value' => 'FR', 'label' => 'France']];
+        yield 'name' => [ReturnFormat::Name->value, 'France'];
+        yield 'emoji' => [ReturnFormat::Emoji->value, "\u{1F1EB}\u{1F1F7}"];
+        yield 'label (2.x)' => ['label', 'France'];
+    }
+
+    /**
+     * Rows of repeater, flexible content and clone fields pass the formatted value down.
+     */
+    #[DataProvider('formattedRowValues')]
+    public function testResolvesAFormattedRowValue(string $format, mixed $value): void
+    {
+        $this->assertSame(
+            ['code' => 'FR', 'name' => 'France', 'emoji' => "\u{1F1EB}\u{1F1F7}"],
+            $this->integration()->resolve($value, false, ['return_format' => $format])
+        );
+    }
+
+    public function testResolvesFormattedMultipleRowValues(): void
+    {
+        $this->assertSame(
+            ['FR', 'DE'],
+            \array_column($this->integration()->resolve(['France', 'Germany'], true, ['return_format' => ReturnFormat::Name->value]) ?? [], 'code')
+        );
+        $this->assertSame(
+            ['FR', 'DE'],
+            \array_column($this->integration()->resolve([['value' => 'FR', 'label' => 'France'], ['value' => 'DE', 'label' => 'Germany']], true) ?? [], 'code')
+        );
+    }
+
+    public function testPrefersTheStoredValueOfTheRow(): void
+    {
+        $field = ['key' => 'field_row_country', 'return_format' => ReturnFormat::Name->value];
+        $root = ['__wpgraphql_acf_raw_row' => ['field_row_country' => 'ZZ']];
+
+        // An unknown code is formatted as itself: only the stored value tells it apart from a name.
+        $this->assertSame(['code' => 'ZZ', 'name' => null, 'emoji' => ''], $this->integration()->resolve('ZZ', false, $field, $root));
+        $this->assertSame([], $this->integration()->resolve('France', true, $field, ['__wpgraphql_acf_raw_row' => ['field_row_country' => []]]));
+    }
+
+    public function testResolvesNothingForAnInvalidValue(): void
+    {
+        $this->assertNull($this->integration()->resolve(1, false));
+        $this->assertNull($this->integration()->resolve(['', null], false));
+    }
+
+    #[DataProvider('returnFormats')]
+    public function testResolvesRepeaterRows(string $format): void
+    {
+        if (!\class_exists('acf_field_repeater')) {
+            $this->markTestSkipped('Needs ACF PRO: run composer test:acf-pro.');
+        }
+
+        $single = 'field_row_country_' . $format;
+        $multiple = 'field_row_countries_' . $format;
+        $field = $this->registerField(
+            [
+                'name' => 'rows',
+                'type' => 'repeater',
+                'show_in_graphql' => 1,
+                'graphql_field_name' => 'rows',
+                'sub_fields' => [
+                    [
+                        'key' => $single,
+                        'name' => 'country',
+                        'label' => 'Country',
+                        'type' => 'country',
+                        'return_format' => $format,
+                        'show_in_graphql' => 1,
+                        'graphql_field_name' => 'country',
+                    ],
+                    [
+                        'key' => $multiple,
+                        'name' => 'countries',
+                        'label' => 'Countries',
+                        'type' => 'country',
+                        'multiple' => 1,
+                        'return_format' => $format,
+                        'show_in_graphql' => 1,
+                        'graphql_field_name' => 'countries',
+                    ],
+                ],
+            ],
+            ['show_in_graphql' => 1, 'graphql_field_name' => 'countryDetails']
+        );
+        \WPGraphQL::clear_schema();
+        $postId = self::factory()->post->create(['post_status' => 'publish']);
+        \update_field($field['key'], [[$single => 'FR', $multiple => ['DE', 'JP']], [$single => 'DE', $multiple => []]], $postId);
+
+        $result = \graphql([
+            'query' => 'query ($id: ID!) { post(id: $id, idType: DATABASE_ID) { countryDetails { rows { country { code name } countries { code } } } } }',
+            'variables' => ['id' => $postId],
+        ]);
+
+        $this->assertArrayNotHasKey('errors', $result, (string) \json_encode($result['errors'] ?? []));
+        $this->assertSame(
+            [
+                ['country' => ['code' => 'FR', 'name' => 'France'], 'countries' => [['code' => 'DE'], ['code' => 'JP']]],
+                ['country' => ['code' => 'DE', 'name' => 'Germany'], 'countries' => []],
+            ],
+            $result['data']['post']['countryDetails']['rows']
+        );
+    }
+
     public function testSchemaDeclaresTheType(): void
     {
         $this->postWithCountry([], 'FR');
@@ -137,5 +249,10 @@ final class GraphqlTest extends TestCase
         $this->assertArrayNotHasKey('errors', $result, \json_encode($result['errors'] ?? []));
 
         return $result['data']['post']['countryDetails']['country'];
+    }
+
+    private function integration(): WpGraphQl
+    {
+        return Plugin::getInstance()->getContainer()->get(WpGraphQl::class);
     }
 }

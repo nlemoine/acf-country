@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace n5s\AcfCountry\Integration;
 
 use n5s\AcfCountry\Countries;
+use n5s\AcfCountry\Flag;
+use n5s\AcfCountry\ReturnFormat;
 use WPGraphQL\Acf\FieldConfig;
 
 /**
@@ -60,30 +62,100 @@ final readonly class WpGraphQl implements IntegrationInterface
             'graphql_type' => static fn (mixed $fieldConfig): mixed => self::isMultiple($fieldConfig)
                 ? ['list_of' => self::TYPE]
                 : self::TYPE,
-            'resolve' => fn (mixed $root, mixed $args, mixed $context, mixed $info, mixed $fieldType, mixed $fieldConfig): mixed => $this->resolve(
-                $fieldConfig instanceof FieldConfig
-                    ? $fieldConfig->resolve_field($root, (array) $args, $context, $info)
-                    : null,
-                self::isMultiple($fieldConfig)
-            ),
+            'resolve' => fn (mixed $root, mixed $args, mixed $context, mixed $info, mixed $fieldType, mixed $fieldConfig): ?array => $fieldConfig instanceof FieldConfig
+                ? $this->resolve(
+                    $fieldConfig->resolve_field($root, (array) $args, $context, $info),
+                    self::isMultiple($fieldConfig),
+                    $fieldConfig->get_acf_field(),
+                    $root
+                )
+                : null,
         ]);
     }
 
     /**
+     * @param array<string, mixed> $field The ACF field.
+     * @param mixed                $root  The object or row the field belongs to.
+     *
      * @return array{code: string, name: ?string, emoji: string}|list<array{code: string, name: ?string, emoji: string}>|null
      */
-    public function resolve(mixed $value, bool $multiple): ?array
+    public function resolve(mixed $value, bool $multiple, array $field = [], mixed $root = null): ?array
     {
+        $locale = \get_locale();
         $countries = [];
-        foreach ((array) $value as $code) {
-            if (\is_string($code) && $code !== '') {
-                $code = \strtoupper($code);
-                $name = $this->countries->name($code, \get_locale());
-                $countries[] = ['code' => $code, 'name' => $name, 'emoji' => $this->countries->flag($code, \get_locale())];
-            }
+        foreach ($this->codes($value, $field, $root, $locale) as $code) {
+            $countries[] = [
+                'code' => $code,
+                'name' => $this->countries->name($code, $locale),
+                'emoji' => $this->countries->flag($code, $locale),
+            ];
         }
 
         return $multiple ? $countries : ($countries[0] ?? null);
+    }
+
+    /**
+     * The stored codes: top-level fields resolve them, rows of repeater, flexible content and clone fields pass the
+     * formatted value down.
+     *
+     * @param array<string, mixed> $field
+     *
+     * @return list<string>
+     */
+    private function codes(mixed $value, array $field, mixed $root, string $locale): array
+    {
+        $raw = self::rawRowValue($field, $root);
+        if ($raw !== null) {
+            $value = $raw;
+        } elseif (\is_array($value) && \array_key_exists('value', $value)) {
+            // A single value in the "array" return format.
+            $value = [$value];
+        }
+
+        $format = ReturnFormat::fromField($field);
+        $codes = [];
+        foreach ((array) $value as $item) {
+            if (\is_array($item)) {
+                $item = $item['value'] ?? null;
+            }
+            if (\is_string($item) && $item !== '') {
+                $codes[] = $raw === null ? $this->codeOf($item, $format, $locale) : \strtoupper($item);
+            }
+        }
+
+        return $codes;
+    }
+
+    /**
+     * The stored value of the row, when WPGraphQL for ACF passes it down (an internal key in 2.x and 3.x).
+     *
+     * @param array<string, mixed> $field
+     */
+    private static function rawRowValue(array $field, mixed $root): mixed
+    {
+        $key = $field['key'] ?? null;
+        $row = \is_array($root) ? ($root['__wpgraphql_acf_raw_row'] ?? null) : null;
+
+        return \is_string($key) && \is_array($row) ? ($row[$key] ?? null) : null;
+    }
+
+    /**
+     * The code of a value: a known code as is, else the code of a formatted name or emoji flag.
+     */
+    private function codeOf(string $value, ReturnFormat $format, string $locale): string
+    {
+        $code = \strtoupper($value);
+        if ($this->countries->name($code, $locale) !== null) {
+            return $code;
+        }
+
+        $found = match ($format) {
+            ReturnFormat::Name => \array_search($value, $this->countries->all($locale), true),
+            ReturnFormat::Emoji => Flag::toCode($value),
+            default => null,
+        };
+
+        return \is_string($found) ? $found : $code;
     }
 
     private static function isMultiple(mixed $fieldConfig): bool

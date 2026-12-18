@@ -11,6 +11,22 @@ $rootDir = realpath(__DIR__ . '/..');
 putenv("WP_CORE_DIR=$rootDir/tmp/wordpress");
 putenv("CACHEDIR=$rootDir/tmp/test-cache");
 
+// ACF PRO is installed on demand, from the WP Engine repository: see CONTRIBUTING.md.
+$acf = (string) getenv('ACF_COUNTRY_ACF');
+if (!in_array($acf, ['', 'pro'], true)) {
+    // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- CLI message.
+    throw new InvalidArgumentException("Unknown ACF_COUNTRY_ACF value: {$acf}.");
+}
+$acfFile = $acf === 'pro'
+    ? "{$rootDir}/wp-content/plugins/advanced-custom-fields-pro/acf.php"
+    : "{$rootDir}/wp-content/plugins/advanced-custom-fields/acf.php";
+if (!is_file($acfFile)) {
+    // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- CLI message.
+    throw new RuntimeException($acf === 'pro'
+        ? 'ACF PRO is not installed: run composer require --dev wpengine/advanced-custom-fields-pro, with your license in COMPOSER_AUTH or auth.json.'
+        : 'ACF is not installed: run composer install.');
+}
+
 // Each integration runs in its own process, so the plugins it loads cannot affect the other tests.
 $integration = (string) getenv('ACF_COUNTRY_TEST_INTEGRATION');
 if (!in_array($integration, ['', 'wpgraphql', 'admin-columns'], true)) {
@@ -20,9 +36,9 @@ if (!in_array($integration, ['', 'wpgraphql', 'admin-columns'], true)) {
 
 manager()
     ->with_sqlite()
-    ->loaded(static function () use ($integration): void {
+    ->loaded(static function () use ($integration, $acfFile): void {
         $plugins = __DIR__ . '/../wp-content/plugins';
-        require "{$plugins}/advanced-custom-fields/acf.php";
+        require $acfFile;
 
         if ($integration === 'wpgraphql') {
             require "{$plugins}/wp-graphql/wp-graphql.php";
