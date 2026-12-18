@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace n5s\AcfCountry\Tests\Integration\Core;
 
+use n5s\AcfCountry\ReturnFormat;
 use n5s\AcfCountry\Tests\TestCase;
 
 use function Mantle\Testing\html_string;
@@ -40,6 +41,22 @@ final class RenderFieldTest extends TestCase
 
         $this->assertStringContainsString('[allow_null]', self::outputOf(fn () => $this->fieldType()->render_field_validation_settings($field)));
         $this->assertStringContainsString('[ui]', self::outputOf(fn () => $this->fieldType()->render_field_presentation_settings($field)));
+    }
+
+    public function testShowsThe2xLabelFormatAsTheNameFormat(): void
+    {
+        // 2.x stored "label": the settings must check "name", else saving the field group switches to "array".
+        $field = $this->registerField(['return_format' => 'label']);
+        $this->assertSame(ReturnFormat::Name->value, $field['return_format']);
+
+        $html = html_string(self::outputOf(fn () => $this->fieldType()->render_field_settings($field)));
+
+        $this->assertSame('checked', $html->first_by_selector('input[type="radio"][value="name"]')->get_attribute('checked'));
+        $html->assertQuerySelectorCount('input[type="radio"][checked]', 1);
+
+        $postId = self::factory()->post->create();
+        \update_field($field['key'], 'FR', $postId);
+        $this->assertSame('France', \get_field($field['key'], $postId));
     }
 
     public function testDecodesSettingsWhenTheFieldIsSaved(): void

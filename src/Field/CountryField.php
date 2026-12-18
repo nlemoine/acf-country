@@ -294,6 +294,22 @@ class CountryField extends acf_field
      *
      * @return Field
      */
+    public function load_field($field): array
+    {
+        // 2.x stored "label" for the name format. The settings only offer "name", and a radio setting whose value is
+        // not a choice checks the first one: saving the field group would switch the field to the array format.
+        if (($field['return_format'] ?? null) === 'label') {
+            $field['return_format'] = ReturnFormat::Name->value;
+        }
+
+        return $field;
+    }
+
+    /**
+     * @param Field $field
+     *
+     * @return Field
+     */
     public function update_field($field): array
     {
         return $this->select->update_field($field);
