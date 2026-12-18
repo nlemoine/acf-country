@@ -115,7 +115,7 @@ Composer installs use your project's autoloader: the site must load Composer's `
 
 ### Upgrading
 
-From 3.x, see [UPGRADE-4.0](UPGRADE-4.0.md).
+From 3.x, see [UPGRADE-4.0](https://github.com/nlemoine/acf-country/blob/4.x/UPGRADE-4.0.md).
 
 ### Contributing
 

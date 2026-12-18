@@ -26,7 +26,7 @@ Classes moved from `HelloNico\AcfCountry` to `n5s\AcfCountry`:
 |---|---|
 | `HelloNico\AcfCountry\CountryField` | `n5s\AcfCountry\Field\CountryField` |
 
-The old name still works as an alias in 4.x and will be removed in 5.0.
+The old name still works as an alias in 4.x and will be removed in 5.0. `get_class()` on the field returns the new name.
 
 ## Functions instead of field methods
 
@@ -49,7 +49,8 @@ Kosovo (`XK`) is listed again, as in 2.x: CLDR provides it as a user-assigned co
 
 ## Return values
 
-- `get_field()` with the `emoji` return format now returns an empty string for codes that are not in the country list. 3.x returned a flag for any two letters.
+- `get_field()` with the `emoji` return format now returns an empty string for codes that are not in the country list, including codes removed by the `acf/country/countries` filter. 3.x returned a flag for any two letters.
+- An unknown `return_format` value now returns the `array` format. 3.x returned the stored code.
 - Multiple values now skip empty and non-string items, and the returned list is re-indexed from 0.
 
 ## Classes extending CountryField
@@ -58,7 +59,9 @@ The `HelloNico\AcfCountry\CountryField` alias works for `instanceof` checks, typ
 
 The protected `$select` property type changed from `acf_field` to `acf_field_select`: a subclass redeclaring it must use the new type.
 
-The constructor stays compatible: `new CountryField($uri, $path)` with the 3.x arguments still works, and 4.0 adds an optional third `?Countries $countries` parameter.
+The field no longer calls `get_countries()`, `get_countries_for_locale()` or `country_flag_emoji()`, so overriding them changes nothing: use the `acf/country/countries` filter. The `delete_value()` and `delete_field()` methods were removed, as `acf_field` does not define them either: a subclass calling `parent::delete_value()` or `parent::delete_field()` must drop the call. `$path` no longer locates the country data.
+
+The constructor stays compatible: `new CountryField($uri, $path)` with the 3.x arguments still works, and 4.0 adds an optional third `?Countries $countries` parameter. It is meant for subclasses registered with `acf_register_field_type()`: each instance hooks into ACF, so creating one only to call a method renders and formats the field twice. Get the registered instance with `acf_get_field_type('country')` instead, or better, use the functions above.
 
 ## WPGraphQL
 
