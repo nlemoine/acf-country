@@ -29,7 +29,7 @@ final class CountriesTest extends TestCase
         yield 'region falls back to language' => ['pt_BR', 'Armênia'];
         yield 'language only' => ['fr', 'Arménie'];
         yield 'unknown falls back to English' => ['xx_XX', 'Armenia'];
-        yield 'three-letter language without data' => ['ast', 'Armenia'];
+        yield 'three-letter language without data' => ['arg', 'Armenia'];
     }
 
     #[DataProvider('locales')]
@@ -97,21 +97,19 @@ final class CountriesTest extends TestCase
     {
         // phpcs:disable WordPress.WP.AlternativeFunctions -- A throwaway data directory, outside WordPress.
         $dataDir = \sys_get_temp_dir() . '/acf-country-' . \uniqid();
-        \mkdir("{$dataDir}/en", 0777, true);
-        \file_put_contents("{$dataDir}/en/country.php", "<?php return ['AM' => 'Armenia'];");
+        \mkdir($dataDir, 0777, true);
+        \file_put_contents("{$dataDir}/en.php", "<?php return ['AM' => 'Armenia'];");
 
         try {
             $countries = new Countries($dataDir);
             $this->assertSame('Armenia', $countries->name('AM', 'fr_FR'));
 
             // A file added after the first lookup is not probed again: the resolved data locale is cached.
-            \mkdir("{$dataDir}/fr");
-            \file_put_contents("{$dataDir}/fr/country.php", "<?php return ['AM' => 'Arménie'];");
+            \file_put_contents("{$dataDir}/fr.php", "<?php return ['AM' => 'Arménie'];");
             $this->assertSame('Armenia', $countries->name('AM', 'fr_FR'));
             $this->assertSame('Arménie', (new Countries($dataDir))->name('AM', 'fr_FR'));
         } finally {
-            \array_map(\unlink(...), \glob("{$dataDir}/*/country.php") ?: []);
-            \array_map(\rmdir(...), \glob("{$dataDir}/*") ?: []);
+            \array_map(\unlink(...), \glob("{$dataDir}/*.php") ?: []);
             \rmdir($dataDir);
         }
         // phpcs:enable

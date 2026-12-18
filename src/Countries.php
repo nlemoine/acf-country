@@ -7,7 +7,7 @@ namespace n5s\AcfCountry;
 use LogicException;
 
 /**
- * Country names by locale, from the data/<locale>/country.php files.
+ * Country names by locale, from the data/<locale>.php files.
  */
 final class Countries
 {
@@ -77,7 +77,7 @@ final class Countries
 
         if (!isset($this->lists[$dataLocale])) {
             /** @var array<string, string> $list */
-            $list = require "{$this->dataDir}/{$dataLocale}/country.php";
+            $list = require "{$this->dataDir}/{$dataLocale}.php";
             $this->lists[$dataLocale] = $list;
         }
 
@@ -90,7 +90,7 @@ final class Countries
     private function resolve(string $locale): ?string
     {
         foreach ($this->candidates($locale) as $candidate) {
-            if (isset($this->lists[$candidate]) || \is_file("{$this->dataDir}/{$candidate}/country.php")) {
+            if (isset($this->lists[$candidate]) || \is_file("{$this->dataDir}/{$candidate}.php")) {
                 return $candidate;
             }
         }

@@ -44,8 +44,8 @@ final class CountriesTest extends TestCase
 
     public function testThreeLetterLanguagesDoNotFallBackToAnotherLanguage(): void
     {
-        // No data/ast (Asturian): "as" is Assamese, so English must be used.
-        $this->useLocale('ast');
+        // No data/arg (Aragonese): "ar" is Arabic, so English must be used.
+        $this->useLocale('arg');
 
         $this->assertSame('France', get_countries()['FR']);
     }
@@ -69,10 +69,10 @@ final class CountriesTest extends TestCase
 
     public function testEveryLocaleFileListsTheSameCountries(): void
     {
-        $expected = \array_keys(require \dirname(__DIR__, 3) . '/data/en/country.php');
+        $expected = \array_keys(require \dirname(__DIR__, 3) . '/data/en.php');
         \sort($expected);
 
-        foreach (\glob(\dirname(__DIR__, 3) . '/data/*/country.php') ?: [] as $file) {
+        foreach (\glob(\dirname(__DIR__, 3) . '/data/*.php') ?: [] as $file) {
             $codes = \array_keys(require $file);
             \sort($codes);
             $this->assertSame($expected, $codes, $file);
