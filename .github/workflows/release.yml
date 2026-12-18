@@ -13,23 +13,13 @@ concurrency:
 
 jobs:
   release:
-    name: Release Please
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    uses: nlemoine/.github/.github/workflows/release-please.yml@bad71c155752af6fe38e49c39d736245544df036 # main as of 2026-12-03
     permissions:
       contents: write # create tags and GitHub releases, push the release branch
       pull-requests: write # open and label the release PR
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
-      version: ${{ steps.release.outputs.version }}
-    steps:
-      - id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
-        with:
-          target-branch: ${{ github.ref_name }}
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
+    secrets:
+      # Optional. A release PR opened with GITHUB_TOKEN does not trigger the QA workflow: a PAT in this secret does.
+      token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
 
   build:
     name: Bundled ZIP
