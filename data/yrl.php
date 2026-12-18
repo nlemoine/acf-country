@@ -122,6 +122,7 @@
   'KR' => 'Kureya Su suí',
   'CO' => 'Kurũbiya',
   'HR' => 'Kuruwasiya',
+  'XK' => 'Kusuwu',
   'KW' => 'Kuwaiti',
   'IM' => 'Mã Kapuãma',
   'MG' => 'Madagasiká',

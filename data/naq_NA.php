@@ -119,6 +119,7 @@
   'KI' => 'Kiribati',
   'KP' => 'Koreab, Noord',
   'KR' => 'Koreab, Suid',
+  'XK' => 'Kosovo',
   'KW' => 'Kuwaiti',
   'KG' => 'Kyrgyzstanni',
   'LA' => 'Laos',

@@ -114,6 +114,7 @@
   'KZ' => 'i-Kazakhstan',
   'KE' => 'i-Kenya',
   'KI' => 'i-Kiribati',
+  'XK' => 'i-Kosovo',
   'KW' => 'i-Kuwait',
   'KG' => 'i-Kyrgyzstan',
   'LA' => 'i-Laos',

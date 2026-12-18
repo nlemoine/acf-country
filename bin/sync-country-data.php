@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generates data/<locale>.php from symfony/intl (ICU/CLDR data).
+ * Generates data/<locale>.php from symfony/intl (ICU/CLDR data), Kosovo (XK, a user-assigned code) included.
  *
  * With --check, only verifies that data/ is up to date and exits with 1 if not.
  * Names are sorted at runtime by the ICU collator of ext-intl, whose ordering
@@ -14,6 +14,9 @@ use Symfony\Component\Intl\Countries;
 use Symfony\Component\Intl\Locales;
 
 require __DIR__ . '/../vendor/autoload.php';
+
+// Kosovo has no ISO 3166-1 code yet, but XK is in common use and 2.x listed it.
+Countries::withUserAssigned(true);
 
 $dataDir = __DIR__ . '/../data';
 $locales = Locales::getLocales();

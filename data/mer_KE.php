@@ -120,6 +120,7 @@
   'KP' => 'Korea Nothi',
   'KR' => 'Korea Saũthi',
   'HR' => 'Koroashia',
+  'XK' => 'Kosovo',
   'CR' => 'Kostarika',
   'KW' => 'Kuwĩ ti',
   'LA' => 'Laosi',

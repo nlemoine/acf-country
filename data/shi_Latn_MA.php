@@ -112,6 +112,7 @@
   'KE' => 'kinya',
   'KG' => 'kirɣizistan',
   'KI' => 'kiribati',
+  'XK' => 'Kosovo',
   'HR' => 'krwatya',
   'CU' => 'kuba',
   'CG' => 'kungu',

@@ -124,6 +124,7 @@
   'KE' => 'Kenya',
   'KG' => 'Kirghizistan',
   'KI' => 'Kiribati',
+  'XK' => 'Kòsovo',
   'KW' => 'Kuwait',
   'LA' => 'Laos',
   'LV' => 'Letonia',

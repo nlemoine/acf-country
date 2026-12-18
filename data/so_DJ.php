@@ -140,6 +140,7 @@
   'CG' => 'Kongo',
   'ZA' => 'Koonfur Afrika',
   'SS' => 'Koonfur Suudaan',
+  'XK' => 'Koosofo',
   'HR' => 'Korweeshiya',
   'CW' => 'Kurakaaw',
   'CU' => 'Kuuba',

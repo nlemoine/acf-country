@@ -108,6 +108,7 @@
   'KM' => 'komɔr',
   'KP' => 'korɛanɔ́r',
   'KR' => 'korɛasud',
+  'XK' => 'Kosovo',
   'CG' => 'kɔngó',
   'CD' => 'kɔngó anyɔ́n',
   'CR' => 'kɔstaríka',

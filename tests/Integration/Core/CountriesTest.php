@@ -16,7 +16,7 @@ final class CountriesTest extends TestCase
 
         $this->assertSame('France', $countries['FR']);
         $this->assertSame('South Africa', $countries['ZA']);
-        $this->assertCount(249, $countries);
+        $this->assertCount(250, $countries);
     }
 
     public function testUsesTheFullWordPressLocale(): void

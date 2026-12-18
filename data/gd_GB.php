@@ -6,6 +6,7 @@
   'BG' => 'A’ Bhulgair',
   'GE' => 'A’ Chairtbheil',
   'CG' => 'A’ Chongo - Brazzaville',
+  'XK' => 'A’ Chosobho',
   'HR' => 'A’ Chròthais',
   'GM' => 'A’ Ghaimbia',
   'DE' => 'A’ Ghearmailt',

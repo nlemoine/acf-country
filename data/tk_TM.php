@@ -120,6 +120,7 @@
   'KM' => 'Komor adalary',
   'CG' => 'Kongo - Brazzawil',
   'CD' => 'Kongo - Kinşasa',
+  'XK' => 'Kosowo',
   'CR' => 'Kosta-Rika',
   'CI' => 'Kot-d’Iwuar',
   'CU' => 'Kuba',

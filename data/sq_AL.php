@@ -120,6 +120,7 @@
   'CD' => 'Kongo-Kinshasa',
   'KR' => 'Kore e Jugut',
   'KP' => 'Kore e Veriut',
+  'XK' => 'Kosovë',
   'CR' => 'Kosta-Rikë',
   'HR' => 'Kroaci',
   'CU' => 'Kubë',

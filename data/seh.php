@@ -128,6 +128,7 @@
   'JP' => 'Japão',
   'JE' => 'Jersey',
   'JO' => 'Jordânia',
+  'XK' => 'Kosovo',
   'KW' => 'Kuwait',
   'LA' => 'Laos',
   'LS' => 'Lesoto',

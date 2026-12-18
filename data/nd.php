@@ -118,6 +118,7 @@
   'CG' => 'Khongo',
   'CR' => 'Khosta Rikha',
   'KW' => 'Khuweiti',
+  'XK' => 'Kosovo',
   'KG' => 'Kyrgyzstan',
   'LA' => 'Laos',
   'LV' => 'Latvia',

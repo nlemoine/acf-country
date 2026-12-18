@@ -115,6 +115,7 @@
   'KM' => 'Komoor',
   'CG' => 'Kongoo',
   'CD' => 'Kongoo demookaratiki laboo',
+  'XK' => 'Kosovo',
   'CR' => 'Kosta rika',
   'HR' => 'Krwaasi',
   'CI' => 'Kudwar',

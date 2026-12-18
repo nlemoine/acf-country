@@ -105,6 +105,7 @@
   'KM' => 'Komor adaları',
   'CG' => 'Konqo - Brazzavil',
   'CD' => 'Konqo - Kinşasa',
+  'XK' => 'Kosovo',
   'CR' => 'Kosta Rika',
   'CI' => 'Kotd’ivuar',
   'CU' => 'Kuba',

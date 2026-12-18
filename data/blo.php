@@ -122,6 +122,7 @@
   'KP' => 'Koree gʊnyɩpɛnɛlaŋ',
   'KR' => 'Koree gʊnyɩsonolaŋ',
   'KW' => 'Koweeti',
+  'XK' => 'Kɔsofoo',
   'CR' => 'Kɔsta Rikaa',
   'HR' => 'Krowasii',
   'CU' => 'Kubaa',

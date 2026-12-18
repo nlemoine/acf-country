@@ -101,6 +101,7 @@
   'KH' => 'Kambodiya',
   'CA' => 'Kanada',
   'JE' => 'Kasar Jersey',
+  'XK' => 'Kasar Kosovo',
   'QA' => 'Katar',
   'KZ' => 'Kazakistan',
   'KE' => 'Kenya',

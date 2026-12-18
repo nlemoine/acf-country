@@ -113,6 +113,7 @@
   'CG' => 'Kongö',
   'KP' => 'Korëe tî Banga',
   'KR' => 'Korëe tî Mbongo',
+  'XK' => 'Kosovo',
   'CR' => 'Kôsta Rîka',
   'KW' => 'Köwêti',
   'HR' => 'Kroasïi',

@@ -95,6 +95,7 @@
   'KZ' => 'Kazakhstan',
   'KE' => 'Kɛ́nya',
   'KI' => 'Kiribati',
+  'XK' => 'Kosovo',
   'CO' => 'Kɔllɔmbî',
   'KM' => 'Kɔmɔ́lɔshi',
   'CD' => 'Kɔ́ŋgɔ-Kinshása',

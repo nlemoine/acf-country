@@ -124,6 +124,7 @@
   'CD' => 'Kongo - Kînşasa',
   'KP' => 'Koreya Bakur',
   'KR' => 'Koreya Başûr',
+  'XK' => 'Kosova',
   'CR' => 'Kosta Rîka',
   'CU' => 'Kuba',
   'KW' => 'Kuweyt',

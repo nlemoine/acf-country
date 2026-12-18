@@ -114,6 +114,7 @@
   'CN' => 'Kina',
   'KG' => 'Kirgisistan',
   'KI' => 'Kiribati',
+  'XK' => 'Kosovo',
   'HR' => 'Kroatien',
   'KW' => 'Kuwait',
   'LA' => 'Laos',

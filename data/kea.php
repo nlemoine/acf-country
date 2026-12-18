@@ -119,6 +119,7 @@
   'KR' => 'Koreia di Sul',
   'CI' => 'Kosta di Marfin',
   'CR' => 'Kosta Rika',
+  'XK' => 'Kozovu',
   'HR' => 'Kroásia',
   'CU' => 'Kuba',
   'KW' => 'Kueiti',

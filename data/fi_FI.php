@@ -111,6 +111,7 @@
   'CD' => 'Kongon demokraattinen tasavalta',
   'CG' => 'Kongon tasavalta',
   'CC' => 'Kookossaaret (Keelingsaaret)',
+  'XK' => 'Kosovo',
   'GR' => 'Kreikka',
   'HR' => 'Kroatia',
   'CU' => 'Kuuba',

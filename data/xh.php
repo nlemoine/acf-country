@@ -122,6 +122,7 @@
   'KE' => 'EKenya',
   'CA' => 'EKhanada',
   'KI' => 'EKiribati',
+  'XK' => 'EKosovo',
   'KW' => 'EKuwait',
   'KG' => 'EKyrgyzstan',
   'LA' => 'ELaos',

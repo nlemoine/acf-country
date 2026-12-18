@@ -59,6 +59,7 @@
   'IT' => 'Italia',
   'JE' => 'Jersey',
   'KI' => 'Kiribati',
+  'XK' => 'Kosovo',
   'KW' => 'Kuwait',
   'KG' => 'Kyrgyzstan',
   'LA' => 'Laos',

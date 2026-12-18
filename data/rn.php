@@ -115,6 +115,7 @@
   'KR' => 'Koreya y’amajepfo',
   'HR' => 'Korowasiya',
   'CR' => 'Kositarika',
+  'XK' => 'Kosovo',
   'CI' => 'Kotedivuware',
   'KW' => 'Koweti',
   'LV' => 'Lativa',

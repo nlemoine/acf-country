@@ -125,6 +125,7 @@
   'CO' => 'Kolumbia',
   'CG' => 'Kongó – Brazzaville',
   'CD' => 'Kongó – Kinshasa',
+  'XK' => 'Koszovó',
   'CF' => 'Közép-afrikai Köztársaság',
   'CU' => 'Kuba',
   'KW' => 'Kuvait',

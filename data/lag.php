@@ -110,6 +110,7 @@
   'KP' => 'Koréa yʉ ʉtʉrʉko',
   'HR' => 'Koréshia',
   'CR' => 'Kósita Rɨ́ɨka',
+  'XK' => 'Kosovo',
   'CY' => 'Kupuróosi',
   'KW' => 'Kʉwáiti',
   'CU' => 'Kyúuba',

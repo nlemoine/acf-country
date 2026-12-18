@@ -108,6 +108,7 @@
   'CD' => 'Kongo DV',
   'CG' => 'Kongo Vabariik',
   'CC' => 'Kookossaared',
+  'XK' => 'Kosovo',
   'GR' => 'Kreeka',
   'CU' => 'Kuuba',
   'KW' => 'Kuveit',

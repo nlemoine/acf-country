@@ -114,6 +114,7 @@
   'HR' => 'Korasia',
   'KP' => 'Korea, North',
   'KR' => 'Korea, South',
+  'XK' => 'Kosovo',
   'CR' => 'Kostarika',
   'KW' => 'Kuwait',
   'KG' => 'Kyrgyzstan',

@@ -41,6 +41,10 @@ The old methods still work in 4.x and trigger a deprecation notice.
 
 The functions are available once plugins are loaded. With the bundled ZIP, call them from a hook such as `init`, not when a must-use plugin file loads: must-use plugins load before regular plugins.
 
+## Country list
+
+Kosovo (`XK`) is listed again, as in 2.x: CLDR provides it as a user-assigned code.
+
 ## Return values
 
 - `get_field()` with the `emoji` return format now returns an empty string for codes that are not in the country list. 3.x returned a flag for any two letters.

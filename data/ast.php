@@ -122,6 +122,7 @@
   'KE' => 'Kenia',
   'KG' => 'Kirguistán',
   'KI' => 'Kiribati',
+  'XK' => 'Kosovu',
   'KW' => 'Kuwait',
   'AQ' => 'L’Antártida',
   'MQ' => 'La Martinica',

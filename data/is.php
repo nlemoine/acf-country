@@ -113,6 +113,7 @@
   'CC' => 'Kókoseyjar (Keeling)',
   'CO' => 'Kólumbía',
   'KM' => 'Kómoreyjar',
+  'XK' => 'Kósóvó',
   'HR' => 'Króatía',
   'CU' => 'Kúba',
   'KW' => 'Kúveit',

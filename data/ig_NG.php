@@ -119,6 +119,7 @@
   'KZ' => 'Kazakhstan',
   'KE' => 'Kenya',
   'KI' => 'Kiribati',
+  'XK' => 'Kosovo',
   'CR' => 'Kosta Rika',
   'CW' => 'Kurakao',
   'KW' => 'Kuwait',

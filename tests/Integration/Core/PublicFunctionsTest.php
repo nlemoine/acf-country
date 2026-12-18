@@ -18,7 +18,7 @@ final class PublicFunctionsTest extends TestCase
         $countries = get_countries();
 
         $this->assertSame('France', $countries['FR']);
-        $this->assertCount(249, $countries);
+        $this->assertCount(250, $countries);
     }
 
     public function testGetCountriesInAnotherLanguage(): void

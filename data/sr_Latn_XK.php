@@ -114,6 +114,7 @@
   'KM' => 'Komorska Ostrva',
   'CG' => 'Kongo',
   'CD' => 'Kongo - Kinšasa',
+  'XK' => 'Kosovo',
   'CR' => 'Kostarika',
   'CU' => 'Kuba',
   'CK' => 'Kukova Ostrva',

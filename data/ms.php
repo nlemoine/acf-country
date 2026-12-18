@@ -123,6 +123,7 @@
   'KI' => 'Kiribati',
   'KR' => 'Korea Selatan',
   'KP' => 'Korea Utara',
+  'XK' => 'Kosovo',
   'VA' => 'Kota Vatican',
   'KW' => 'Kuwait',
   'KG' => 'Kyrgyzstan',

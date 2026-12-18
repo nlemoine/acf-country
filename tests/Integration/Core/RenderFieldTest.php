@@ -18,7 +18,7 @@ final class RenderFieldTest extends TestCase
 
         $html = html_string(self::outputOf(static fn () => \acf_render_field($field)));
 
-        $html->assertQuerySelectorCount('select option', 249);
+        $html->assertQuerySelectorCount('select option', 250);
         $option = $html->first_by_selector('option[value="FR"]');
         $this->assertSame('selected', $option->get_attribute('selected'));
         $this->assertSame("\u{1F1EB}\u{1F1F7}\u{00A0}\u{00A0}France", $option->text());

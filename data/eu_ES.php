@@ -128,6 +128,7 @@
   'KM' => 'Komoreak',
   'CG' => 'Kongo',
   'CD' => 'Kongoko Errepublika Demokratikoa',
+  'XK' => 'Kosovo',
   'HR' => 'Kroazia',
   'CU' => 'Kuba',
   'KW' => 'Kuwait',

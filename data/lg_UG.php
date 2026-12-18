@@ -118,6 +118,7 @@
   'KP' => 'Koreya ey’omumambuka',
   'KR' => 'Koreya ey’omumaserengeta',
   'CR' => 'Kosita Rika',
+  'XK' => 'Kosovo',
   'CI' => 'Kote Divwa',
   'HR' => 'Kurowesya',
   'KW' => 'Kuweti',

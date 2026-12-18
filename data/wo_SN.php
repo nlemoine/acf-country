@@ -111,6 +111,7 @@
   'CD' => 'Kongo (R K D)',
   'KP' => 'Kore Noor',
   'HR' => 'Korowasi',
+  'XK' => 'Kosowo',
   'CR' => 'Kosta Rika',
   'KW' => 'Kowet',
   'CU' => 'Kuba',

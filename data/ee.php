@@ -113,6 +113,7 @@
   'CG' => 'Kongo Brazzaville nutome',
   'CD' => 'Kongo Kinshasa nutome',
   'CK' => 'Kook ƒudomekpo nutome',
+  'XK' => 'Kosovo',
   'CR' => 'Kosta Rika nutome',
   'CI' => 'Kote d’Ivoire nutome',
   'CX' => 'Kristmas ƒudomekpo nutome',

@@ -28,6 +28,7 @@
   'KR' => 'an Chóiré Theas',
   'KP' => 'an Chóiré Thuaidh',
   'CO' => 'an Cholóim',
+  'XK' => 'an Chosaiv',
   'HR' => 'an Chróit',
   'DK' => 'an Danmhairg',
   'EE' => 'an Eastóin',

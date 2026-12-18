@@ -109,6 +109,7 @@
   'KZ' => 'Kazakhstan',
   'KE' => 'Kenya',
   'KI' => 'Kiribati',
+  'XK' => 'Kosovo',
   'KW' => 'Kuwait',
   'KG' => 'Kyrgyzstan',
   'IO' => 'Lãnh thổ Ấn Độ Dương thuộc Anh',

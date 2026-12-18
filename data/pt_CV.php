@@ -129,6 +129,7 @@
   'JE' => 'Jersey',
   'DJ' => 'Jibuti',
   'JO' => 'Jordânia',
+  'XK' => 'Kosovo',
   'KW' => 'Koweit',
   'LA' => 'Laos',
   'LS' => 'Lesoto',

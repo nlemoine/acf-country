@@ -112,6 +112,7 @@
   'KM' => 'Kọ́mọ́ros',
   'CG' => 'Kóngo – Brázavil',
   'CD' => 'Kóngó – Kinshása',
+  'XK' => 'Kósóvo',
   'CR' => 'Kósta Ríka',
   'CX' => 'Krísmás Aíland',
   'HR' => 'Kroéshia',

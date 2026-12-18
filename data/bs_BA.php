@@ -116,6 +116,7 @@
   'CO' => 'Kolumbija',
   'KM' => 'Komori',
   'CG' => 'Kongo',
+  'XK' => 'Kosovo',
   'CR' => 'Kostarika',
   'CU' => 'Kuba',
   'CK' => 'Kukova ostrva',

@@ -114,6 +114,7 @@
   'KP' => 'Korɛ ya nɔ́rdi',
   'KR' => 'Korɛ ya súdi',
   'CR' => 'Kositarika',
+  'XK' => 'Kosovo',
   'CI' => 'Kotídivualɛ',
   'KW' => 'Koweti',
   'HR' => 'Krowasi',

@@ -119,6 +119,7 @@
   'CO' => 'Kòlombìa',
   'KM' => 'Komolòs',
   'CR' => 'Kòsɨ̀tà Lekà',
+  'XK' => 'Kosovo',
   'HR' => 'Kòwɛshìa',
   'PK' => 'Kpakìsɨ̀tân',
   'PG' => 'Kpakpua Ginè È fūghū',

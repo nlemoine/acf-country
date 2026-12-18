@@ -124,6 +124,7 @@
   'CO' => 'Korombiya',
   'KM' => 'Koromo',
   'CR' => 'Kositarika',
+  'XK' => 'Kosovo',
   'KW' => 'Kuweiti',
   'LU' => 'Lakizembaaga',
   'LV' => 'Latviya',

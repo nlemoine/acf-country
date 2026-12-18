@@ -47,6 +47,7 @@
   'CD' => 'Congo-Kinshasa',
   'KP' => 'Corea dal Nord',
   'KR' => 'Corea dal Sid',
+  'XK' => 'Cosovo',
   'CI' => 'Costa d’Ivur',
   'CR' => 'Costa Rica',
   'HR' => 'Croazia',

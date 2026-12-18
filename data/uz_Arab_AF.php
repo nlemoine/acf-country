@@ -106,6 +106,7 @@
   'KM' => 'Komor orollari',
   'CG' => 'Kongo – Brazzavil',
   'CD' => 'Kongo – Kinshasa',
+  'XK' => 'Kosovo',
   'CR' => 'Kosta-Rika',
   'CI' => 'Kot-d’Ivuar',
   'CU' => 'Kuba',

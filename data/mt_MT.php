@@ -91,6 +91,7 @@
   'CG' => 'il-Kongo - Brazzaville',
   'KR' => 'il-Korea t’Isfel',
   'KP' => 'il-Korea ta’ Fuq',
+  'XK' => 'il-Kosovo',
   'CI' => 'il-Kosta tal-Avorju',
   'HR' => 'il-Kroazja',
   'KW' => 'il-Kuwajt',

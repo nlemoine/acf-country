@@ -113,6 +113,7 @@
   'KM' => 'Komɔri',
   'CG' => 'Kongo',
   'CD' => 'Kongo ka republiki demɔkratiki',
+  'XK' => 'Kosovo',
   'KW' => 'Kowɛti',
   'TL' => 'Kɔrɔn Timɔr',
   'CR' => 'Kɔsitarika',

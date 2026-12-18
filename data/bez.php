@@ -235,6 +235,7 @@
   'DO' => 'Ijamhuri ya Hudominika',
   'IM' => 'Isle of Man',
   'JE' => 'Jersey',
+  'XK' => 'Kosovo',
   'MO' => 'Macao SAR China',
   'ME' => 'Montenegro',
   'MK' => 'North Macedonia',

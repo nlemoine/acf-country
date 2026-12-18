@@ -82,6 +82,7 @@
   'DO' => 'kitɔŋ kí tumunikɛ́ŋ',
   'HR' => 'Kolowasíi',
   'CG' => 'Kongó',
+  'XK' => 'Kosovo',
   'CR' => 'Kóstálíka',
   'CI' => 'Kótifualɛ',
   'KW' => 'kowéet',

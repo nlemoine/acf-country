@@ -89,6 +89,7 @@
   'KM' => 'komora',
   'CG' => 'kongo',
   'CK' => 'kook ma laŋne',
+  'XK' => 'Kosovo',
   'CR' => 'kosta Rika',
   'HR' => 'kroatiya',
   'CU' => 'Kuba',

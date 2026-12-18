@@ -105,6 +105,7 @@
   'CO' => 'Kolumbie',
   'KM' => 'Komoore',
   'CG' => 'Kongo',
+  'XK' => 'Kosovo',
   'HR' => 'Kroaazie',
   'CU' => 'Kuba',
   'KW' => 'Kuwäit',

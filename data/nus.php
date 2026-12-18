@@ -114,6 +114,7 @@
   'KH' => 'Kombodia',
   'KM' => 'Komruth',
   'HR' => 'Korwaatia',
+  'XK' => 'Kosovo',
   'CR' => 'Kothtirika',
   'CG' => 'Kɔŋgɔ',
   'CK' => 'Kuk ɣa̱ylɛn',

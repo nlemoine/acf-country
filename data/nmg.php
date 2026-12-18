@@ -99,6 +99,7 @@
   'CD' => 'Kongó Zaïre',
   'KP' => 'Koré yí bvuɔ',
   'KR' => 'Koré yí sí',
+  'XK' => 'Kosovo',
   'CR' => 'Kosta Ríka',
   'CI' => 'Kote d´Ivoire',
   'KW' => 'Kowɛit',

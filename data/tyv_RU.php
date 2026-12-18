@@ -55,6 +55,7 @@
   'JO' => 'Jordan',
   'KZ' => 'Kazakhstan',
   'KI' => 'Kiribati',
+  'XK' => 'Kosovo',
   'KW' => 'Kuwait',
   'KG' => 'Kyrgyzstan',
   'LA' => 'Laos',

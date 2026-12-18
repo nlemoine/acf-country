@@ -103,6 +103,7 @@
   'CG' => 'Kongó',
   'KP' => 'Koré yá Nór',
   'KR' => 'Koré yá Súd',
+  'XK' => 'Kosovo',
   'CR' => 'Kosta Ríka',
   'KW' => 'Kowɛ́d',
   'ES' => 'Kpənyá',

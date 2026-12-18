@@ -115,6 +115,7 @@
   'KM' => 'Komori',
   'CG' => 'Kongo - Brazzaville',
   'CD' => 'Kongo - Kinshasa',
+  'XK' => 'Kosovo',
   'CR' => 'Kostarika',
   'CU' => 'Kuba',
   'KW' => 'Kuvajt',

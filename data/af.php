@@ -115,6 +115,7 @@
   'KW' => 'Koeweit',
   'CC' => 'Kokoseilande',
   'CG' => 'Kongo-Brazzaville',
+  'XK' => 'Kosovo',
   'HR' => 'Kroasië',
   'CU' => 'Kuba',
   'LA' => 'Laos',

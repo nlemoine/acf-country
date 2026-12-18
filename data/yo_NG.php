@@ -136,6 +136,7 @@
   'CG' => 'Kóńgò – Brazaville',
   'CD' => 'Kóńgò – Kinshasa',
   'HR' => 'Kòróátíà',
+  'XK' => 'Kòsófò',
   'QA' => 'Kota',
   'CI' => 'Kóútè forà',
   'CU' => 'Kúbà',

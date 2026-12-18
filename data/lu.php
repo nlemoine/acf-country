@@ -90,6 +90,7 @@
   'KP' => 'Kore wa muulu',
   'KR' => 'Kore wa mwinshi',
   'CR' => 'Kositarika',
+  'XK' => 'Kosovo',
   'CI' => 'Kotedivuale',
   'KW' => 'Koweti',
   'HR' => 'Krowasi',

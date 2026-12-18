@@ -1,5 +1,6 @@
 <?php return array (
   'IO' => 'British Indian Ocean Territory',
+  'XK' => 'Kosovo',
   'MK' => 'North Macedonia',
   'QA' => 'ཀ་ཊར',
   'KZ' => 'ཀ་ཛགས་སཏཱན',

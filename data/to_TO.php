@@ -38,6 +38,7 @@
   'CD' => 'Kongo - Kinisasa',
   'CG' => 'Kongo - Palasavila',
   'CR' => 'Kosita Lika',
+  'XK' => 'Kōsovo',
   'GU' => 'Kuamu',
   'GP' => 'Kuatalupe',
   'GT' => 'Kuatamala',

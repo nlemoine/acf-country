@@ -116,6 +116,7 @@
   'KM' => 'Komorane',
   'CG' => 'Kongo-Brazzaville',
   'CD' => 'Kongo-Kinshasa',
+  'XK' => 'Kosovo',
   'HR' => 'Kroatia',
   'KW' => 'Kuwait',
   'CY' => 'Kypros',

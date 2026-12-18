@@ -103,6 +103,7 @@
   'CG' => 'Kongo täsiväldi',
   'CC' => 'Kookossuolluuh (Keelingsuolluuh)',
   'CF' => 'Koskâ-Afrika täsiväldi',
+  'XK' => 'Kosovo',
   'GR' => 'Kreikka',
   'HR' => 'Kroatia',
   'CU' => 'Kuuba',

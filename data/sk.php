@@ -116,6 +116,7 @@
   'KM' => 'Komory',
   'CD' => 'Konžská demokratická republika',
   'CG' => 'Konžská republika',
+  'XK' => 'Kosovo',
   'CR' => 'Kostarika',
   'CU' => 'Kuba',
   'KW' => 'Kuvajt',

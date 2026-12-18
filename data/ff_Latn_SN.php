@@ -118,6 +118,7 @@
   'KP' => 'Koree Rewo',
   'KR' => 'Koree Worgo',
   'HR' => 'Korwasii',
+  'XK' => 'Kosovo',
   'CR' => 'Kosta Rikaa',
   'CU' => 'Kubaa',
   'KW' => 'Kuweyti',

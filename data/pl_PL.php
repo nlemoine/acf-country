@@ -109,6 +109,7 @@
   'CG' => 'Kongo',
   'KR' => 'Korea Południowa',
   'KP' => 'Korea Północna',
+  'XK' => 'Kosowo',
   'CR' => 'Kostaryka',
   'CU' => 'Kuba',
   'KW' => 'Kuwejt',

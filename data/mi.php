@@ -92,6 +92,7 @@
   'GR' => 'Kirihi',
   'KI' => 'Kiripati',
   'CU' => 'Kiupa',
+  'XK' => 'Kōhoro',
   'KM' => 'Komoro',
   'CD' => 'Kōngo - Kinihāha',
   'CG' => 'Kōngo - Pārawhe',

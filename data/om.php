@@ -103,6 +103,7 @@
   'CD' => 'Koongoo - Kinshaasaa',
   'KP' => 'Kooriyaa Kaaba',
   'KR' => 'Kooriyaa Kibbaa',
+  'XK' => 'Kosoovoo',
   'CR' => 'Kostaa Rikaa',
   'CI' => 'Koti divoor',
   'CW' => 'Kurakowaa',

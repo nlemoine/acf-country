@@ -114,6 +114,7 @@
   'KW' => 'Koeweit',
   'CC' => 'Kokosilanen',
   'CO' => 'Kolombia',
+  'XK' => 'Kosovo',
   'CX' => 'Krysteilan',
   'HR' => 'Kroatië',
   'CU' => 'Kuba',

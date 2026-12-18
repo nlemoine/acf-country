@@ -93,6 +93,7 @@
   'KM' => 'Komãre',
   'CR' => 'Konhta Rika',
   'CO' => 'Korãmija',
+  'XK' => 'Kosovo',
   'SL' => 'Krĩ Mĩgkusũg-fi',
   'ME' => 'Krĩsá',
   'CX' => 'Krĩtimỹnh Goj-vẽso',

@@ -129,6 +129,7 @@
   'KM' => 'Komorlar',
   'CG' => 'Kongo - Brazavil',
   'CD' => 'Kongo - Kinşasa',
+  'XK' => 'Kosova',
   'CR' => 'Kosta Rika',
   'KW' => 'Kuveyt',
   'KP' => 'Kuzey Kore',

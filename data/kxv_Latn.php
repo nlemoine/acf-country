@@ -110,6 +110,7 @@
   'KM' => 'komoros',
   'CG' => 'kongo - brajavil',
   'CD' => 'kongo - kinsasa',
+  'XK' => 'kosovo',
   'CR' => 'kosta rika',
   'CI' => 'koṭ ḍi vaa',
   'CX' => 'kristmas dīp',

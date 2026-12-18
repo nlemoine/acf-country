@@ -121,6 +121,7 @@
   'KI' => 'Kiribati',
   'KP' => 'Korea Masawa',
   'KR' => 'Korea Milambo',
+  'XK' => 'Kosovo',
   'KW' => 'Kuwait',
   'KG' => 'Kyrgyzstan',
   'LA' => 'Laos',

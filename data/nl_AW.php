@@ -119,6 +119,7 @@
   'KI' => 'Kiribati',
   'UM' => 'Kleine afgelegen eilanden van de Verenigde Staten',
   'KW' => 'Koeweit',
+  'XK' => 'Kosovo',
   'HR' => 'Kroatië',
   'LA' => 'Laos',
   'LS' => 'Lesotho',

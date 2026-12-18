@@ -110,6 +110,7 @@
   'HR' => 'Korathia',
   'KP' => 'Korea Kathkazini',
   'KR' => 'Korea Kuthini',
+  'XK' => 'Kosovo',
   'CR' => 'Kothtarika',
   'CU' => 'Kuba',
   'CY' => 'Kuprothi',

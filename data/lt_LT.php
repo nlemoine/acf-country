@@ -113,6 +113,7 @@
   'KM' => 'Komorai',
   'CG' => 'Kongas-Brazavilis',
   'CD' => 'Kongas-Kinšasa',
+  'XK' => 'Kosovas',
   'CR' => 'Kosta Rika',
   'HR' => 'Kroatija',
   'CU' => 'Kuba',

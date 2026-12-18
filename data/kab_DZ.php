@@ -88,6 +88,7 @@
   'KE' => 'Kinya',
   'KI' => 'Kiribati',
   'KG' => 'Kirigistan',
+  'XK' => 'Kosovo',
   'CU' => 'Kuba',
   'CO' => 'Kulumbi',
   'KM' => 'Kumur',

@@ -118,6 +118,7 @@
   'KM' => 'Komoru salas',
   'CG' => 'Kongo (Brazavila)',
   'CD' => 'Kongo (Kinšasa)',
+  'XK' => 'Kosova',
   'CR' => 'Kostarika',
   'CI' => 'Kotdivuāra',
   'RU' => 'Krievija',

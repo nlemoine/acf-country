@@ -14,6 +14,7 @@
   'HK' => 'Hong Kong SAR China',
   'IM' => 'Isle of Man',
   'JE' => 'Jersey',
+  'XK' => 'Kosovo',
   'MO' => 'Macao SAR China',
   'MK' => 'North Macedonia',
   'SX' => 'Sint Maarten',

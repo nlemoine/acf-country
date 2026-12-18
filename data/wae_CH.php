@@ -112,6 +112,7 @@
   'KM' => 'Komore',
   'CG' => 'Kongo Brazzaville',
   'CD' => 'Kongo-Kinshasa',
+  'XK' => 'Kosovo',
   'HR' => 'Kroatie',
   'CU' => 'Kuba',
   'KW' => 'Kuweit',

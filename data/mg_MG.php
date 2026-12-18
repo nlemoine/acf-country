@@ -111,6 +111,7 @@
   'CG' => 'Kôngô',
   'KR' => 'Korea Atsimo',
   'KP' => 'Korea Avaratra',
+  'XK' => 'Kosovo',
   'CR' => 'Kosta Rikà',
   'HR' => 'Kroasia',
   'LA' => 'Laôs',

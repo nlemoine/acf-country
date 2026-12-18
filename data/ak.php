@@ -107,6 +107,7 @@
   'CD' => 'Kongo Kinhyaahya',
   'KR' => 'Korea Anaafoɔ',
   'KP' => 'Korea Atifi',
+  'XK' => 'Kosovo',
   'KM' => 'Kɔmɔrɔs',
   'CR' => 'Kɔsta Rika',
   'HR' => 'Krowehyia',

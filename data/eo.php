@@ -113,6 +113,7 @@
   'KM' => 'Komoroj',
   'CG' => 'Kongo Brazavila',
   'CD' => 'Kongo Kinŝasa',
+  'XK' => 'Kosovo',
   'CR' => 'Kostariko',
   'CX' => 'Kristnaskinsulo',
   'HR' => 'Kroatujo',

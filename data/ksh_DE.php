@@ -135,6 +135,7 @@
   'KI' => 'Kiribati',
   'KG' => 'Kirrjiisije',
   'CO' => 'Kolumbije',
+  'XK' => 'Kosovo',
   'CR' => 'Kostarika',
   'HR' => 'Krowazije',
   'CU' => 'Kuhba',

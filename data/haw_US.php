@@ -123,6 +123,7 @@
   'ES' => 'Kepania',
   'CN' => 'Kina',
   'KI' => 'Kiribati',
+  'XK' => 'Kosovo',
   'KW' => 'Kuwait',
   'KG' => 'Kyrgyzstan',
   'LA' => 'Laos',

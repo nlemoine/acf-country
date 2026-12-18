@@ -102,6 +102,7 @@
   'CD' => 'Kongo - Kinshasa',
   'KP' => 'Korea Kaskazini',
   'KR' => 'Korea Kusini',
+  'XK' => 'Kosovo',
   'CR' => 'Kostarika',
   'HR' => 'Kroeshia',
   'CU' => 'Kuba',

@@ -123,6 +123,7 @@
   'KE' => 'Kenya',
   'KG' => 'Kirghizistan',
   'KI' => 'Kiribati',
+  'XK' => 'Kosovo',
   'KW' => 'Koweït',
   'RE' => 'la Réunion',
   'LA' => 'Laos',

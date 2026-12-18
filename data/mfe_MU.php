@@ -93,6 +93,7 @@
   'CO' => 'Kolonbi',
   'KM' => 'Komor',
   'CG' => 'Kongo',
+  'XK' => 'Kosovo',
   'KW' => 'Koweit',
   'HR' => 'Kroasi',
   'FR' => 'Lafrans',

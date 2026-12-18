@@ -112,6 +112,7 @@
   'KM' => 'Komoroyggjar',
   'CG' => 'Kongo',
   'CD' => 'Kongo, Dem. Lýðveldið',
+  'XK' => 'Kosovo',
   'CR' => 'Kosta Rika',
   'HR' => 'Kroatia',
   'CU' => 'Kuba',

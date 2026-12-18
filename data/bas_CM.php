@@ -115,6 +115,7 @@
   'KI' => 'Kìrìbatì',
   'CG' => 'Kòŋgo',
   'CD' => 'Kòŋgo ìkɛŋi',
+  'XK' => 'Kosovo',
   'CR' => 'Kòstà Rikà',
   'KW' => 'Kòwêt',
   'CO' => 'Kɔ̀lɔmbìà',
