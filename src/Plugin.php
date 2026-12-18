@@ -55,7 +55,7 @@ final class Plugin
             return $this;
         }
 
-        \add_action('acf/include_field_types', [$this, 'registerFieldType']);
+        $this->hookFieldType();
 
         foreach (self::INTEGRATIONS as $class) {
             $this->container->get($class)->registerHooks();
@@ -64,6 +64,21 @@ final class Plugin
         $this->initialized = true;
 
         return $this;
+    }
+
+    /**
+     * Register the field type on acf/include_field_types, or right away when ACF already fired it: after a late boot,
+     * or a get_field() call on plugins_loaded that made ACF load its field types early.
+     */
+    private function hookFieldType(): void
+    {
+        if (\did_action('acf/include_field_types')) {
+            $this->registerFieldType();
+
+            return;
+        }
+
+        \add_action('acf/include_field_types', [$this, 'registerFieldType']);
     }
 
     public function registerFieldType(): void

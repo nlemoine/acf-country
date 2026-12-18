@@ -38,6 +38,10 @@ if (!\defined('ABSPATH')) {
 // Before ACF registers field types on init 5: the field label is translated then.
 \add_action('init', __NAMESPACE__ . '\\load_textdomain', 4);
 \add_action('plugins_loaded', __NAMESPACE__ . '\\boot');
+// A theme or a late require can load this file after plugins_loaded, which does not fire again: boot right away then.
+if (\did_action('plugins_loaded')) {
+    boot();
+}
 
 function load_textdomain(): void
 {

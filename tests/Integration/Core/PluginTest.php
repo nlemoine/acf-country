@@ -21,32 +21,48 @@ final class PluginTest extends TestCase
         $this->assertTrue($fieldType->show_in_rest);
     }
 
-    public function testInitRegistersTheFieldAndTheIntegrations(): void
+    public function testInitHooksTheFieldAndTheIntegrations(): void
     {
-        // The test bootstrap already booted the plugin: reset the singleton to boot a fresh instance.
-        $instance = new \ReflectionProperty(Plugin::class, 'instance');
-        $saved = $instance->getValue();
-        $instance->setValue(null, null);
-        $fieldType = $this->fieldType();
+        // ACF has not fired acf/include_field_types yet: the field registers on it.
+        $fired = $GLOBALS['wp_actions']['acf/include_field_types'];
+        unset($GLOBALS['wp_actions']['acf/include_field_types']);
 
         try {
+            $this->withFreshPlugin(function (CountryField $fieldType): void {
+                $fieldTypeHooks = \count($GLOBALS['wp_filter']['acf/include_field_types']->callbacks[10] ?? []);
+                $plugin = Plugin::getInstance()->init();
+
+                // The field registers on acf/include_field_types; integrations hook into their plugin's hooks.
+                $this->assertCount($fieldTypeHooks + 1, $GLOBALS['wp_filter']['acf/include_field_types']->callbacks[10]);
+                $this->assertSame($fieldType, \acf_get_field_type('country'));
+                $this->assertNotFalse(\has_action('wpgraphql/acf/registry_init', [$plugin->getContainer()->get(WpGraphQl::class), 'registerFieldType']));
+                $this->assertNotFalse(\has_filter('ac/column/render', [$plugin->getContainer()->get(AdminColumns::class), 'render']));
+                $this->assertSame($plugin, $plugin->init());
+
+                \do_action('acf/include_field_types');
+                $registered = \acf_get_field_type('country');
+                $this->assertInstanceOf(CountryField::class, $registered);
+                $this->assertNotSame($fieldType, $registered);
+            });
+        } finally {
+            $GLOBALS['wp_actions']['acf/include_field_types'] = $fired;
+        }
+    }
+
+    public function testInitRegistersTheFieldRightAwayAfterAcfLoadedItsFieldTypes(): void
+    {
+        // A theme can load the plugin after ACF fired acf/include_field_types, as the test bootstrap's ACF did.
+        $this->assertGreaterThan(0, \did_action('acf/include_field_types'));
+
+        $this->withFreshPlugin(function (CountryField $fieldType): void {
             $fieldTypeHooks = \count($GLOBALS['wp_filter']['acf/include_field_types']->callbacks[10] ?? []);
-            $plugin = Plugin::getInstance()->init();
+            Plugin::getInstance()->init();
 
-            // The field registers on acf/include_field_types; integrations hook into their plugin's hooks.
-            $this->assertCount($fieldTypeHooks + 1, $GLOBALS['wp_filter']['acf/include_field_types']->callbacks[10]);
-            $this->assertNotFalse(\has_action('wpgraphql/acf/registry_init', [$plugin->getContainer()->get(WpGraphQl::class), 'registerFieldType']));
-            $this->assertNotFalse(\has_filter('ac/column/render', [$plugin->getContainer()->get(AdminColumns::class), 'render']));
-            $this->assertSame($plugin, $plugin->init());
-
-            \do_action('acf/include_field_types');
+            $this->assertCount($fieldTypeHooks, $GLOBALS['wp_filter']['acf/include_field_types']->callbacks[10] ?? []);
             $registered = \acf_get_field_type('country');
             $this->assertInstanceOf(CountryField::class, $registered);
             $this->assertNotSame($fieldType, $registered);
-        } finally {
-            $instance->setValue(null, $saved);
-            \acf_register_field_type($fieldType);
-        }
+        });
     }
 
     public function testLoadsTranslationsBeforeAcfBuildsTheFieldLabel(): void
@@ -111,5 +127,26 @@ final class PluginTest extends TestCase
         $this->assertFileExists("{$dist}/{$manifest[$asset]}");
         $this->assertIsString($src);
         $this->assertStringEndsWith("/assets/dist/{$manifest[$asset]}", $src);
+    }
+
+    /**
+     * Run a callback with a fresh plugin instance, then restore the booted one and its field type.
+     *
+     * @param callable(CountryField): void $callback Receives the field type registered by the test bootstrap.
+     */
+    private function withFreshPlugin(callable $callback): void
+    {
+        // The test bootstrap already booted the plugin: reset the singleton to boot a fresh instance.
+        $instance = new \ReflectionProperty(Plugin::class, 'instance');
+        $saved = $instance->getValue();
+        $instance->setValue(null, null);
+        $fieldType = $this->fieldType();
+
+        try {
+            $callback($fieldType);
+        } finally {
+            $instance->setValue(null, $saved);
+            \acf_register_field_type($fieldType);
+        }
     }
 }
