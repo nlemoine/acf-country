@@ -17,6 +17,11 @@ use n5s\AcfCountry\Flag;
  */
 final readonly class AdminColumns implements IntegrationInterface
 {
+    /**
+     * Admin Columns custom field types shown as text: Default, Text and HTML.
+     */
+    private const TEXT_FIELD_TYPES = ['', 'excerpt', 'html'];
+
     public function __construct(private Countries $countries)
     {
     }
@@ -29,6 +34,11 @@ final readonly class AdminColumns implements IntegrationInterface
     public function render(mixed $value, mixed $context, mixed $id): mixed
     {
         if (!$context instanceof CustomFieldContext || !\is_numeric($id)) {
+            return $value;
+        }
+
+        // Only the field types that show the stored value as text: a "Counter" or "Has content" column keeps its own.
+        if (!\in_array($context->get_field_type(), self::TEXT_FIELD_TYPES, true)) {
             return $value;
         }
 

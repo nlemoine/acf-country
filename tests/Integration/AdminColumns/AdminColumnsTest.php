@@ -11,6 +11,7 @@ use AC\Setting\Config;
 use AC\Type\TableScreenContext;
 use n5s\AcfCountry\ReturnFormat;
 use n5s\AcfCountry\Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class AdminColumnsTest extends TestCase
 {
@@ -54,6 +55,45 @@ final class AdminColumnsTest extends TestCase
         $this->assertSame("\u{1F1EF}\u{1F1F5} Japan", $this->render('JP', $this->customFieldContext(MetaType::USER), $userId));
     }
 
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function textFieldTypes(): iterable
+    {
+        yield 'text' => ['excerpt'];
+        yield 'HTML' => ['html'];
+    }
+
+    #[DataProvider('textFieldTypes')]
+    public function testShowsCountryNamesInTextColumns(string $fieldType): void
+    {
+        $field = $this->registerField();
+        $postId = self::factory()->post->create();
+        \update_field($field['key'], 'FR', $postId);
+
+        $this->assertSame("\u{1F1EB}\u{1F1F7} France", $this->render('FR', $this->customFieldContext(MetaType::POST, fieldType: $fieldType), $postId));
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function otherFieldTypes(): iterable
+    {
+        yield 'counter' => ['count', '1'];
+        yield 'has content' => ['has_content', '<span class="ac-icon-yes"></span>'];
+        yield 'select' => ['select', 'France (custom label)'];
+    }
+
+    #[DataProvider('otherFieldTypes')]
+    public function testLeavesOtherFieldTypesUntouched(string $fieldType, string $rendered): void
+    {
+        $field = $this->registerField();
+        $postId = self::factory()->post->create();
+        \update_field($field['key'], 'FR', $postId);
+
+        $this->assertSame($rendered, $this->render($rendered, $this->customFieldContext(MetaType::POST, fieldType: $fieldType), $postId));
+    }
+
     public function testLeavesEmptyValuesUntouched(): void
     {
         $this->registerField();
@@ -82,12 +122,12 @@ final class AdminColumnsTest extends TestCase
         $this->assertSame('Title', $this->render('Title', new Context(new Config(['type' => 'title']), 'Title'), $postId));
     }
 
-    private function customFieldContext(string $metaType, string $metaKey = self::FIELD_NAME): CustomFieldContext
+    private function customFieldContext(string $metaType, string $metaKey = self::FIELD_NAME, string $fieldType = ''): CustomFieldContext
     {
         return new CustomFieldContext(
             new Config(['type' => 'column-meta', 'field' => $metaKey]),
             'Custom Field',
-            '',
+            $fieldType,
             $metaKey,
             new TableScreenContext(new MetaType($metaType))
         );
