@@ -350,7 +350,14 @@ class CountryField extends acf_field
      */
     public function update_field($field): array
     {
-        return $this->select->update_field($field);
+        $field = $this->select->update_field($field);
+
+        // The settings post the country list, in the language of the admin who saves, for ACF's conditional logic UI.
+        // render_field_settings() renders it again: stored, it would only bloat the field and change acf-json files
+        // with the admin's language.
+        $field['choices'] = [];
+
+        return $field;
     }
 
     public function input_admin_enqueue_scripts(): void

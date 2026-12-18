@@ -85,6 +85,14 @@ final class RenderFieldTest extends TestCase
         $this->assertSame(['FR', 'DE'], $field['default_value']);
     }
 
+    public function testDoesNotStoreTheCountryList(): void
+    {
+        // The settings post the list in the admin's language: stored, it would change acf-json files with that language.
+        $field = $this->fieldType()->update_field($this->registerField(['choices' => "FR : France\nDE : Germany"]));
+
+        $this->assertSame([], $field['choices']);
+    }
+
     public function testLoadsAnEmptyValueUnchanged(): void
     {
         $field = $this->registerField();
