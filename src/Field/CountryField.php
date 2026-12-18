@@ -324,7 +324,7 @@ class CountryField extends acf_field
      */
     public function update_value($value, $post_id, $field): mixed
     {
-        return $this->select->update_value($this->normalizeCodes($value), $post_id, $field);
+        return $this->select->update_value($this->storableCodes($value), $post_id, $field);
     }
 
     /**
@@ -406,6 +406,23 @@ class CountryField extends acf_field
     /**
      * Uppercase country codes, the format of data/ keys.
      */
+
+    /**
+     * The codes to store: uppercase, well-formed codes only. ACF skips validation when a draft is saved, so anything
+     * could reach the database, and the name format would return it as is.
+     */
+    private function storableCodes(mixed $value): mixed
+    {
+        $value = $this->normalizeCodes($value);
+        $storable = static fn (mixed $code): bool => \is_string($code) && \preg_match('/^[A-Z]{2}\z/', $code) === 1;
+
+        if (\is_string($value)) {
+            return $storable($value) ? $value : '';
+        }
+
+        return \is_array($value) ? \array_values(\array_filter($value, $storable)) : $value;
+    }
+
     private function normalizeCodes(mixed $value): mixed
     {
         if (\is_string($value)) {

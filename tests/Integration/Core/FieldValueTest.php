@@ -103,6 +103,20 @@ final class FieldValueTest extends TestCase
         $this->assertSame(['FR', 'DE'], \get_post_meta($postId, self::FIELD_NAME, true));
     }
 
+    public function testStoresOnlyWellFormedCodes(): void
+    {
+        // ACF skips validation for drafts: anything can reach update_value().
+        $single = $this->registerField(['return_format' => ReturnFormat::Name->value]);
+        $multiple = $this->registerField(['name' => 'countries', 'multiple' => 1]);
+        $postId = self::factory()->post->create();
+
+        \update_field($single['key'], '<b>France</b>', $postId);
+        \update_field($multiple['key'], ['FR', '<b>', 'DEU', 1, 'de', 'ZZ'], $postId);
+
+        $this->assertSame('', \get_post_meta($postId, self::FIELD_NAME, true));
+        $this->assertSame(['FR', 'DE', 'ZZ'], \get_post_meta($postId, 'countries', true));
+    }
+
     public function testFiltersTheCountryListOncePerValue(): void
     {
         $calls = 0;
