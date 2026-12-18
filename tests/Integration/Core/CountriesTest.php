@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace n5s\AcfCountry\Tests\Integration\Core;
 
 use n5s\AcfCountry\Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 use function n5s\AcfCountry\get_countries;
 
@@ -48,6 +49,24 @@ final class CountriesTest extends TestCase
         $this->useLocale('arg');
 
         $this->assertSame('France', get_countries()['FR']);
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function wordPressThreeLetterLocales(): iterable
+    {
+        yield 'Belarusian' => ['bel', 'Францыя'];
+        yield 'Moroccan Arabic' => ['ary', 'فرنسا'];
+        yield 'Occitan' => ['oci', 'França'];
+    }
+
+    #[DataProvider('wordPressThreeLetterLocales')]
+    public function testUsesTheCldrDataOfWordPressThreeLetterLocales(string $locale, string $france): void
+    {
+        $this->useLocale($locale);
+
+        $this->assertSame($france, get_countries()['FR']);
     }
 
     public function testFallsBackToEnglishForUnknownLocales(): void

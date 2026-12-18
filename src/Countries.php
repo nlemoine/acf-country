@@ -12,6 +12,29 @@ use LogicException;
 final class Countries
 {
     /**
+     * WordPress locales named with an ISO 639-2 or 639-3 code, whose data CLDR files under the ISO 639-1 code.
+     */
+    private const WORDPRESS_ALIASES = [
+        'ary' => 'ar_MA',
+        'bel' => 'be',
+        'dzo' => 'dz',
+        'fuc' => 'ff',
+        'kin' => 'rw',
+        'kir' => 'ky',
+        'kmr' => 'ku',
+        'lin' => 'ln',
+        'lug' => 'lg',
+        'mlt' => 'mt',
+        'oci' => 'oc',
+        'ory' => 'or',
+        'roh' => 'rm',
+        'snd' => 'sd',
+        'srd' => 'sc',
+        'tuk' => 'tk',
+        'yor' => 'yo',
+    ];
+
+    /**
      * Raw lists, by data locale.
      *
      * @var array<string, array<string, string>>
@@ -99,7 +122,8 @@ final class Countries
     }
 
     /**
-     * The locale, then less specific ones: pt_PT_ao90, pt_PT, pt, then en.
+     * The locale, then less specific ones: pt_PT_ao90, pt_PT, pt, then en. A WordPress three-letter code gets its CLDR
+     * equivalent before en: bel, be, en.
      *
      * @return list<string>
      */
@@ -113,6 +137,12 @@ final class Countries
         $candidates = [];
         for ($parts = \explode('_', $locale); $parts !== []; \array_pop($parts)) {
             $candidates[] = \implode('_', $parts);
+        }
+
+        // Then the CLDR locale of a WordPress three-letter language code, and its language.
+        $alias = self::WORDPRESS_ALIASES[\strtolower(\explode('_', $locale)[0])] ?? null;
+        if ($alias !== null) {
+            $candidates = [...$candidates, $alias, \explode('_', $alias)[0]];
         }
 
         return \array_values(\array_unique([...$candidates, 'en']));
