@@ -44,7 +44,8 @@ final class RenderFieldTest extends TestCase
 
         $html = html_string(self::outputOf(static fn () => \acf_render_field($field)));
 
-        $html->assertQuerySelectorCount('select option', 251);
+        // filter() rather than assertQuerySelectorCount(): see testShowsThe2xLabelFormatAsTheNameFormat.
+        $this->assertCount(251, $html->filter('select option'));
         foreach (['AC' => 'AC', 'FR' => 'FR', 'DE' => "\u{1F1E9}\u{1F1EA}\u{00A0}\u{00A0}Germany"] as $code => $label) {
             $option = $html->first_by_selector("option[value=\"{$code}\"]");
             $this->assertSame('selected', $option->get_attribute('selected'), $code);
@@ -68,8 +69,8 @@ final class RenderFieldTest extends TestCase
 
         $html = html_string(self::outputOf(fn () => $this->fieldType()->render_field_settings($field)));
 
-        // Count before first_by_selector(): from Mantle 1.25, the count only sees the last selection.
-        $html->assertQuerySelectorCount('input[type="radio"][checked]', 1);
+        // filter() rather than assertQuerySelectorCount(), which re-parses the HTML and found nothing in CI.
+        $this->assertCount(1, $html->filter('input[type="radio"][checked]'));
         $this->assertSame('checked', $html->first_by_selector('input[type="radio"][value="name"]')->get_attribute('checked'));
 
         $postId = self::factory()->post->create();
