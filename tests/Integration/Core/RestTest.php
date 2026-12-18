@@ -16,6 +16,7 @@ final class RestTest extends TestCase
 
         $this->assertContains('array', $schema['type']);
         $this->assertContains('FR', $schema['items']['enum']);
+        $this->assertContains('fr', $schema['items']['enum']);
         $this->assertArrayNotHasKey('maxItems', $schema);
     }
 
@@ -29,6 +30,32 @@ final class RestTest extends TestCase
             ->assertOk();
 
         $this->assertSame(['FR', 'DE'], \get_post_meta($postId, $field['name'], true));
+    }
+
+    public function testAcceptsLowercaseCodes(): void
+    {
+        $single = $this->registerRestField();
+        $multiple = $this->registerRestField(['multiple' => 1]);
+        $postId = self::factory()->post->create();
+        $this->acting_as('administrator');
+
+        $this->post_json("/wp-json/wp/v2/posts/{$postId}", ['acf' => [$single['name'] => 'fr', $multiple['name'] => ['fr', 'DE']]])
+            ->assertOk();
+
+        $this->assertSame('FR', \get_post_meta($postId, $single['name'], true));
+        $this->assertSame(['FR', 'DE'], \get_post_meta($postId, $multiple['name'], true));
+    }
+
+    public function testRejectsAnInvalidCountryCodeInAList(): void
+    {
+        $field = $this->registerRestField(['multiple' => 1]);
+        $postId = self::factory()->post->create();
+        $this->acting_as('administrator');
+
+        $this->post_json("/wp-json/wp/v2/posts/{$postId}", ['acf' => [$field['name'] => ['FR', 'zz']]])
+            ->assertStatus(400);
+
+        $this->assertSame('', \get_post_meta($postId, $field['name'], true));
     }
 
     public function testKeepsAnEarlierValidationError(): void

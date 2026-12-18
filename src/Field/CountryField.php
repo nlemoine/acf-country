@@ -260,6 +260,10 @@ class CountryField extends acf_field
         $schema['type'] = ['string', 'array', 'null'];
         $schema['items']['type'] = 'string';
 
+        // validate_rest_value() accepts a lowercase code; the enum is what accepts one in a list. Stored in uppercase.
+        $codes = \array_filter((array) ($schema['items']['enum'] ?? []), \is_string(...));
+        $schema['items']['enum'] = \array_values(\array_unique([...$codes, ...\array_map(\strtolower(...), $codes)]));
+
         return $schema;
     }
 
@@ -274,7 +278,30 @@ class CountryField extends acf_field
             return $valid;
         }
 
-        $field['choices'] = $this->countries->all(\get_locale());
+        $countries = $this->countries->all(\get_locale());
+
+        // The select field leaves lists to the schema enum, which WordPress only checks when the field was registered
+        // before the REST schema was built.
+        if (\is_array($value)) {
+            $invalid = [];
+            foreach ($value as $code) {
+                if (!\is_string($code) || !isset($countries[\strtoupper($code)])) {
+                    $invalid[] = \is_string($code) ? $code : \gettype($code);
+                }
+            }
+
+            return $invalid === [] ? $valid : new \WP_Error(
+                'rest_invalid_param',
+                \sprintf(
+                    /* translators: placeholder indicates the invalid country codes */
+                    \_n('%s is not a valid country code', '%s are not valid country codes', \count($invalid), 'acf-country'),
+                    \implode(', ', $invalid)
+                ),
+                ['param' => \sprintf('%s[%s]', $field['prefix'] ?? 'acf', $field['name'] ?? ''), 'value' => $value]
+            );
+        }
+
+        $field['choices'] = $countries;
 
         return $this->select->validate_rest_value($valid, $this->normalizeCodes($value), $field);
     }
