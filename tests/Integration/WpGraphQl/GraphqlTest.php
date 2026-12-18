@@ -133,6 +133,19 @@ final class GraphqlTest extends TestCase
         );
     }
 
+    public function testFiltersTheCountryListOncePerField(): void
+    {
+        $calls = 0;
+        \add_filter('acf/country/countries', static function (array $countries) use (&$calls): array {
+            ++$calls;
+
+            return $countries;
+        });
+
+        $this->assertCount(2, $this->integration()->resolve(["\u{1F1EB}\u{1F1F7}", "\u{1F1E9}\u{1F1EA}"], true, ['return_format' => ReturnFormat::Emoji->value]) ?? []);
+        $this->assertSame(1, $calls);
+    }
+
     public function testPrefersTheStoredValueOfTheRow(): void
     {
         $field = ['key' => 'field_row_country', 'return_format' => ReturnFormat::Name->value];

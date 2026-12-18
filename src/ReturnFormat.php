@@ -29,18 +29,22 @@ enum ReturnFormat: string
     }
 
     /**
+     * @param array<string, string> $countries Country names by code, as Countries::all() returns them: load them once
+     *                                         per value, the acf/country/countries filter runs on each load.
+     *
      * @return string|array{value: string, label: string}
      */
-    public function format(string $code, Countries $countries, string $locale): string|array
+    public function format(string $code, array $countries): string|array
     {
         $code = \strtoupper($code);
-        $name = $countries->name($code, $locale);
+        $name = $countries[$code] ?? null;
 
         return match ($this) {
             self::Array => ['value' => $code, 'label' => $name ?? $code],
             self::Value => $code,
             self::Name => $name ?? $code,
-            self::Emoji => $countries->flag($code, $locale),
+            // Like Countries::flag(): no flag for a code that is not in the list.
+            self::Emoji => $name === null ? '' : Flag::fromCode($code),
         };
     }
 

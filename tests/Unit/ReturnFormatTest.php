@@ -56,6 +56,6 @@ final class ReturnFormatTest extends TestCase
     {
         $countries = new Countries(__DIR__ . '/../fixtures/data');
 
-        $this->assertSame($expected, $format->format($code, $countries, 'en_US'));
+        $this->assertSame($expected, $format->format($code, $countries->all('en_US')));
     }
 }

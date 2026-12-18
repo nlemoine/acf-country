@@ -81,14 +81,12 @@ final readonly class WpGraphQl implements IntegrationInterface
      */
     public function resolve(mixed $value, bool $multiple, array $field = [], mixed $root = null): ?array
     {
-        $locale = \get_locale();
+        // Once per field: the acf/country/countries filter runs on each load.
+        $names = $this->countries->all(\get_locale());
         $countries = [];
-        foreach ($this->codes($value, $field, $root, $locale) as $code) {
-            $countries[] = [
-                'code' => $code,
-                'name' => $this->countries->name($code, $locale),
-                'emoji' => $this->countries->flag($code, $locale),
-            ];
+        foreach ($this->codes($value, $field, $root, $names) as $code) {
+            $name = $names[$code] ?? null;
+            $countries[] = ['code' => $code, 'name' => $name, 'emoji' => $name === null ? '' : Flag::fromCode($code)];
         }
 
         return $multiple ? $countries : ($countries[0] ?? null);
@@ -98,11 +96,12 @@ final readonly class WpGraphQl implements IntegrationInterface
      * The stored codes: top-level fields resolve them, rows of repeater, flexible content and clone fields pass the
      * formatted value down.
      *
-     * @param array<string, mixed> $field
+     * @param array<string, mixed>  $field
+     * @param array<string, string> $names Country names by code.
      *
      * @return list<string>
      */
-    private function codes(mixed $value, array $field, mixed $root, string $locale): array
+    private function codes(mixed $value, array $field, mixed $root, array $names): array
     {
         $raw = self::rawRowValue($field, $root);
         if ($raw !== null) {
@@ -119,7 +118,7 @@ final readonly class WpGraphQl implements IntegrationInterface
                 $item = $item['value'] ?? null;
             }
             if (\is_string($item) && $item !== '') {
-                $codes[] = $raw === null ? $this->codeOf($item, $format, $locale) : \strtoupper($item);
+                $codes[] = $raw === null ? self::codeOf($item, $format, $names) : \strtoupper($item);
             }
         }
 
@@ -141,16 +140,18 @@ final readonly class WpGraphQl implements IntegrationInterface
 
     /**
      * The code of a value: a known code as is, else the code of a formatted name or emoji flag.
+     *
+     * @param array<string, string> $names Country names by code.
      */
-    private function codeOf(string $value, ReturnFormat $format, string $locale): string
+    private static function codeOf(string $value, ReturnFormat $format, array $names): string
     {
         $code = \strtoupper($value);
-        if ($this->countries->name($code, $locale) !== null) {
+        if (isset($names[$code])) {
             return $code;
         }
 
         $found = match ($format) {
-            ReturnFormat::Name => \array_search($value, $this->countries->all($locale), true),
+            ReturnFormat::Name => \array_search($value, $names, true),
             ReturnFormat::Emoji => Flag::toCode($value),
             default => null,
         };

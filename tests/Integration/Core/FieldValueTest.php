@@ -103,6 +103,23 @@ final class FieldValueTest extends TestCase
         $this->assertSame(['FR', 'DE'], \get_post_meta($postId, self::FIELD_NAME, true));
     }
 
+    public function testFiltersTheCountryListOncePerValue(): void
+    {
+        $calls = 0;
+        \add_filter('acf/country/countries', static function (array $countries) use (&$calls): array {
+            ++$calls;
+
+            return $countries;
+        });
+        $field = $this->registerField(['return_format' => ReturnFormat::Emoji->value, 'multiple' => 1]);
+        $postId = self::factory()->post->create();
+        \update_field($field['key'], ['FR', 'DE', 'JP', 'IT'], $postId);
+        $calls = 0;
+
+        $this->assertCount(4, \get_field($field['key'], $postId));
+        $this->assertSame(1, $calls);
+    }
+
     public function testFormatsLowercaseStoredValues(): void
     {
         $field = $this->registerField(['return_format' => ReturnFormat::Name->value]);

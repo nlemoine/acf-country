@@ -194,16 +194,17 @@ class CountryField extends acf_field
         }
 
         $format = ReturnFormat::fromField($field);
-        $locale = \get_locale();
+        // Once per value: the acf/country/countries filter runs on each load.
+        $countries = $this->countries->all(\get_locale());
 
         if (!\is_array($value)) {
-            return \is_string($value) ? $format->format($value, $this->countries, $locale) : $value;
+            return \is_string($value) ? $format->format($value, $countries) : $value;
         }
 
         $formatted = [];
         foreach ($value as $key => $code) {
             if (\is_string($code) && $code !== '') {
-                $formatted[$key] = $format->format($code, $this->countries, $locale);
+                $formatted[$key] = $format->format($code, $countries);
             }
         }
 
