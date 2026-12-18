@@ -104,21 +104,21 @@
             "@test:wpgraphql",
             "@test:admin-columns"
         ],
-        "test:core": [
-            "@putenv ACF_COUNTRY_TEST_INTEGRATION=",
-            "phpunit --testsuite unit,core"
-        ],
-        "test:wpgraphql": [
-            "@putenv ACF_COUNTRY_TEST_INTEGRATION=wpgraphql",
-            "phpunit --testsuite wpgraphql"
-        ],
         "test:admin-columns": [
             "@putenv ACF_COUNTRY_TEST_INTEGRATION=admin-columns",
             "phpunit --testsuite admin-columns"
         ],
+        "test:core": [
+            "@putenv ACF_COUNTRY_TEST_INTEGRATION=",
+            "phpunit --testsuite unit,core"
+        ],
         "test:coverage": [
             "@putenv ACF_COUNTRY_TEST_INTEGRATION=",
             "php -d pcov.enabled=1 vendor/bin/phpunit --testsuite unit,core --coverage-text"
+        ],
+        "test:wpgraphql": [
+            "@putenv ACF_COUNTRY_TEST_INTEGRATION=wpgraphql",
+            "phpunit --testsuite wpgraphql"
         ]
     }
 }

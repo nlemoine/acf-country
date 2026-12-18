@@ -14,48 +14,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  php-versions:
-    name: PHP versions
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      version: ${{ steps.versions.outputs.version }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - id: versions
-        uses: WyriHaximus/github-action-composer-php-versions-in-range@b1da538007a030a09a7d257bd3881829a3544882 # v2.1.0
+  # Coding standards, composer normalize, PHPStan, Rector and composer test on every supported PHP version.
+  qa:
+    uses: nlemoine/.github/.github/workflows/php-qa.yml@bad71c155752af6fe38e49c39d736245544df036 # main as of 2026-12-03
+    permissions:
+      contents: read
+    with:
+      cs-tool: phpcs
+      composer-normalize: true
+      extra-stan-args: --memory-limit=-1
+      # The only runtime requirement is PHP, and the Mantle test packages resolve to incompatible lowest versions.
+      test-lowest: false
+      # Its coverage leg runs the default suites only: the coverage job below runs one process per integration.
+      coverage: false
 
-  tests:
-    needs: php-versions
+  country-data:
+    name: Country data
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    continue-on-error: ${{ matrix.experimental }}
-    strategy:
-      fail-fast: false
-      matrix:
-        # Every PHP version allowed by the "php" constraint of composer.json.
-        php: ${{ fromJson(needs.php-versions.outputs.version) }}
-        experimental: [false]
-        include:
-          # Nightly build, allowed to fail.
-          - php: '8.6'
-            experimental: true
-    name: Tests (PHP ${{ matrix.php }}${{ matrix.experimental && ', experimental' || '' }})
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: ${{ matrix.php }}
+          php-version: '8.4'
           coverage: none
       - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
-        with:
-          # Dependencies may not declare support for unreleased PHP versions yet.
-          composer-options: ${{ matrix.experimental && '--ignore-platform-req=php+' || '' }}
-      - run: composer test
+      - name: Check country data is up to date
+        run: php bin/sync-country-data.php --check
 
   coverage:
     runs-on: ubuntu-latest
@@ -64,7 +51,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'
           coverage: pcov
@@ -82,25 +69,3 @@ jobs:
           files: build/coverage-core.xml,build/coverage-wpgraphql.xml,build/coverage-admin-columns.xml
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-
-  static-analysis:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
-        with:
-          php-version: '8.4'
-          coverage: none
-      - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
-      - name: Check country data is up to date
-        run: php bin/sync-country-data.php --check
-      - run: composer phpstan
-      - run: composer rector
-
-  coding-standards:
-    uses: inpsyde/reusable-workflows/.github/workflows/coding-standards-php.yml@236c6b5a7fea73b5058b6f11bd17ff4b80994e54  # main as of 2026-09-28
-    with:
-      PHP_VERSION: '8.2'
