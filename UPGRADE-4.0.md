@@ -45,6 +45,8 @@ The functions are available once plugins are loaded. With the bundled ZIP, call 
 
 Kosovo (`XK`) is listed again, as in 2.x: CLDR provides it as a user-assigned code.
 
+3.x silently replaced a stored code that was not in the list (a code 2.x listed, such as `AC`, `IC`, `EA`, `DG` or `TA`, or one removed by the `acf/country/countries` filter) when the post was saved. 4.0 keeps it: the field shows it as an option labelled with the code, and the field form accepts any two-letter code. The REST API still only accepts listed codes.
+
 ## Return values
 
 - `get_field()` with the `emoji` return format now returns an empty string for codes that are not in the country list. 3.x returned a flag for any two letters.

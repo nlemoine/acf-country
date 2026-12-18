@@ -35,6 +35,23 @@ final class RenderFieldTest extends TestCase
         $this->assertSame('selected', $html->first_by_selector('option[value="DE"]')->get_attribute('selected'));
     }
 
+    public function testKeepsStoredCodesThatAreNotListed(): void
+    {
+        // AC was listed in 2.x; FR is removed by a filter.
+        \add_filter('acf/country/countries', static fn (array $countries): array => \array_diff_key($countries, ['FR' => true]));
+        $field = $this->registerField(['multiple' => 1]);
+        $field['value'] = ['ac', 'FR', 'DE'];
+
+        $html = html_string(self::outputOf(static fn () => \acf_render_field($field)));
+
+        foreach (['AC' => 'AC', 'FR' => 'FR', 'DE' => "\u{1F1E9}\u{1F1EA}\u{00A0}\u{00A0}Germany"] as $code => $label) {
+            $option = $html->first_by_selector("option[value=\"{$code}\"]");
+            $this->assertSame('selected', $option->get_attribute('selected'), $code);
+            $this->assertSame($label, $option->text());
+        }
+        $html->assertQuerySelectorCount('select option', 251);
+    }
+
     public function testRendersTheValidationAndPresentationSettings(): void
     {
         $field = $this->registerField();

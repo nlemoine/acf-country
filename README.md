@@ -83,13 +83,15 @@ You can remove (or add) some countries with the `acf/country/countries` filter, 
 
 ```php
 add_filter('acf/country/countries', static function (array $countries): array {
-    unset($countries['IC'], $countries['EA']);
+    unset($countries['AQ'], $countries['BV']);
 
     return $countries;
 });
 ```
 
 The filter also receives the locale of the list as a second argument. Admin screens use the language of the logged-in user, while values returned by `get_field()` use the site language.
+
+A stored code that is no longer in the list stays selected when the post is edited, so saving keeps it. The REST API only accepts listed codes.
 
 ### Integrations
 

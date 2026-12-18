@@ -98,9 +98,18 @@ class CountryField extends acf_field
             $choices[$code] = Flag::fromCode($code) . "\u{00A0}\u{00A0}" . $name;
         }
 
+        $field['value'] = $this->normalizeCodes($field['value']);
+
+        // A stored code that is not in the list (dropped from the data, or removed by the filter) stays an option:
+        // the select only submits its options, so saving the post would otherwise lose it.
+        foreach ((array) $field['value'] as $code) {
+            if (\is_string($code) && $code !== '' && !isset($choices[$code])) {
+                $choices[$code] = $code;
+            }
+        }
+
         $field['choices'] = $choices;
         $field['ajax'] = 0;
-        $field['value'] = $this->normalizeCodes($field['value']);
         $this->select->render_field($field);
     }
 
@@ -213,14 +222,15 @@ class CountryField extends acf_field
             return $valid;
         }
 
-        $countries = $this->countries->all(\get_locale());
+        // Any well-formed code is accepted, not only the listed ones: the field renders a stored code that is no
+        // longer listed as an option, and validation runs before ACF knows which post holds it.
         $invalid = [];
         foreach ((array) $value as $code) {
             if (!\is_string($code)) {
                 $invalid[] = \gettype($code);
                 continue;
             }
-            if (!isset($countries[\strtoupper($code)])) {
+            if (\preg_match('/^[A-Za-z]{2}\z/', $code) !== 1) {
                 $invalid[] = $code;
             }
         }
