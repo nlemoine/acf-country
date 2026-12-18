@@ -41,7 +41,7 @@ final class AdminLocaleTest extends TestCase
 
         $html = capture(fn () => $this->fieldType()->render_field_settings($field));
 
-        $this->assertStringContainsString('DE : Allemagne', $html);
+        $this->assertStringContainsString('DE : Allemagne', (string) $html);
     }
 
     public function testFormattedValuesKeepTheSiteLanguage(): void

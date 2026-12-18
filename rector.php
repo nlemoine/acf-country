@@ -7,7 +7,6 @@ use Rector\Php81\Rector\Array_\ArrayToFirstClassCallableRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertInstanceOfComparisonRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\FlipAssertRector;
 use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ArrayParamTypeByMethodCallTypeRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector;
 
 return RectorConfig::configure()
@@ -23,9 +22,8 @@ return RectorConfig::configure()
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
+        codingStyle: true,
         typeDeclarations: true,
-        instanceOf: true,
-        earlyReturn: true,
         phpunitCodeQuality: true,
         phpunitNarrowAsserts: true,
     )
@@ -39,7 +37,6 @@ return RectorConfig::configure()
         ArrayToFirstClassCallableRector::class,
         // Hook callbacks receive third-party data: a native array type would turn bad input into a fatal error.
         // acf_field methods stay untyped: if ACF declares them untyped in acf_field, a narrower type would be fatal.
-        ArrayParamTypeByMethodCallTypeRector::class => [__DIR__ . '/src/Field/CountryField.php'],
         StrictArrayParamDimFetchRector::class => [
             __DIR__ . '/acf-country.php',
             __DIR__ . '/src/Field/CountryField.php',

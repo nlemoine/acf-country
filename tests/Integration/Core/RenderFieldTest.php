@@ -39,8 +39,8 @@ final class RenderFieldTest extends TestCase
     {
         $field = $this->registerField();
 
-        $this->assertStringContainsString('[allow_null]', capture(fn () => $this->fieldType()->render_field_validation_settings($field)));
-        $this->assertStringContainsString('[ui]', capture(fn () => $this->fieldType()->render_field_presentation_settings($field)));
+        $this->assertStringContainsString('[allow_null]', (string) capture(fn () => $this->fieldType()->render_field_validation_settings($field)));
+        $this->assertStringContainsString('[ui]', (string) capture(fn () => $this->fieldType()->render_field_presentation_settings($field)));
     }
 
     public function testDecodesSettingsWhenTheFieldIsSaved(): void

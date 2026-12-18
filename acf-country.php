@@ -64,6 +64,6 @@ function missing_autoloader_notice(): void
 
     \printf(
         '<div class="notice notice-error"><p>%s</p></div>',
-        \esc_html__('ACF Country could not load its classes. Install the plugin from the acf-country.zip release asset, or load Composer\'s vendor/autoload.php.', 'acf-country')
+        \esc_html__("ACF Country could not load its classes. Install the plugin from the acf-country.zip release asset, or load Composer's vendor/autoload.php.", 'acf-country')
     );
 }

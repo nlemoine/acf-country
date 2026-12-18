@@ -28,19 +28,19 @@ final class DeprecationsTest extends TestCase
         $this->assertSame(CountryField::class, (new \ReflectionClass('HelloNico\AcfCountry\CountryField'))->getName());
     }
 
-    #[Expected_Deprecation('n5s\AcfCountry\Field\CountryField::get_countries')]
+    #[Expected_Deprecation(CountryField::class . '::get_countries')]
     public function testGetCountriesMethod(): void
     {
         $this->assertSame('France', $this->fieldType()->get_countries()['FR']);
     }
 
-    #[Expected_Deprecation('n5s\AcfCountry\Field\CountryField::get_countries_for_locale')]
+    #[Expected_Deprecation(CountryField::class . '::get_countries_for_locale')]
     public function testGetCountriesForLocaleMethod(): void
     {
         $this->assertSame('Allemagne', $this->fieldType()->get_countries_for_locale('fr_FR')['DE']);
     }
 
-    #[Expected_Deprecation('n5s\AcfCountry\Field\CountryField::country_flag_emoji')]
+    #[Expected_Deprecation(CountryField::class . '::country_flag_emoji')]
     public function testCountryFlagEmojiMethod(): void
     {
         $this->assertSame("\u{1F1EB}\u{1F1F7}", $this->fieldType()->country_flag_emoji('FR'));
