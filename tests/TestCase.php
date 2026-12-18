@@ -69,6 +69,22 @@ abstract class TestCase extends MantleTestCase
         return \acf_get_field($field['key']);
     }
 
+    /**
+     * The output of a callback. Unlike Mantle's capture(), whose return type depends on the Mantle version (and so on
+     * the PHP version), this always returns a string, which keeps Rector's results stable across the CI matrix.
+     */
+    protected static function outputOf(callable $callback): string
+    {
+        \ob_start();
+        try {
+            $callback();
+        } finally {
+            $output = \ob_get_clean();
+        }
+
+        return $output === false ? '' : $output;
+    }
+
     protected function useLocale(string $locale): void
     {
         \add_filter('locale', static fn (): string => $locale);

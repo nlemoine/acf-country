@@ -10,8 +10,6 @@ use n5s\AcfCountry\Integration\WpGraphQl;
 use n5s\AcfCountry\Plugin;
 use n5s\AcfCountry\Tests\TestCase;
 
-use function Mantle\Support\Helpers\capture;
-
 final class PluginTest extends TestCase
 {
     public function testRegistersTheCountryFieldType(): void
@@ -90,7 +88,7 @@ final class PluginTest extends TestCase
 
         try {
             $this->fieldType()->field_group_admin_enqueue_scripts();
-            $html = capture(static fn () => $styles->do_item('acf-country-field'));
+            $html = self::outputOf(static fn () => $styles->do_item('acf-country-field'));
         } finally {
             $styles->text_direction = $direction;
         }

@@ -6,7 +6,6 @@ namespace n5s\AcfCountry\Tests\Integration\Core;
 
 use n5s\AcfCountry\Tests\TestCase;
 
-use function Mantle\Support\Helpers\capture;
 use function Mantle\Testing\html_string;
 
 final class RenderFieldTest extends TestCase
@@ -16,7 +15,7 @@ final class RenderFieldTest extends TestCase
         $field = $this->registerField();
         $field['value'] = 'FR';
 
-        $html = html_string(capture(static fn () => \acf_render_field($field)));
+        $html = html_string(self::outputOf(static fn () => \acf_render_field($field)));
 
         $html->assertQuerySelectorCount('select option', 249);
         $option = $html->first_by_selector('option[value="FR"]');
@@ -29,7 +28,7 @@ final class RenderFieldTest extends TestCase
         $field = $this->registerField(['multiple' => 1]);
         $field['value'] = ['fr', 'de'];
 
-        $html = html_string(capture(static fn () => \acf_render_field($field)));
+        $html = html_string(self::outputOf(static fn () => \acf_render_field($field)));
 
         $this->assertSame('selected', $html->first_by_selector('option[value="FR"]')->get_attribute('selected'));
         $this->assertSame('selected', $html->first_by_selector('option[value="DE"]')->get_attribute('selected'));
@@ -39,8 +38,8 @@ final class RenderFieldTest extends TestCase
     {
         $field = $this->registerField();
 
-        $this->assertStringContainsString('[allow_null]', (string) capture(fn () => $this->fieldType()->render_field_validation_settings($field)));
-        $this->assertStringContainsString('[ui]', (string) capture(fn () => $this->fieldType()->render_field_presentation_settings($field)));
+        $this->assertStringContainsString('[allow_null]', self::outputOf(fn () => $this->fieldType()->render_field_validation_settings($field)));
+        $this->assertStringContainsString('[ui]', self::outputOf(fn () => $this->fieldType()->render_field_presentation_settings($field)));
     }
 
     public function testDecodesSettingsWhenTheFieldIsSaved(): void
@@ -62,7 +61,7 @@ final class RenderFieldTest extends TestCase
         $field = $this->registerField();
         $field['value'] = 'fr';
 
-        $html = html_string(capture(static fn () => \acf_render_field($field)));
+        $html = html_string(self::outputOf(static fn () => \acf_render_field($field)));
 
         $this->assertSame('selected', $html->first_by_selector('option[value="FR"]')->get_attribute('selected'));
     }

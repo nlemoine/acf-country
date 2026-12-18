@@ -8,7 +8,6 @@ use Mantle\Testing\Concerns\Admin_Screen;
 use n5s\AcfCountry\ReturnFormat;
 use n5s\AcfCountry\Tests\TestCase;
 
-use function Mantle\Support\Helpers\capture;
 use function Mantle\Testing\html_string;
 
 /**
@@ -30,7 +29,7 @@ final class AdminLocaleTest extends TestCase
         $field = $this->registerField();
         $field['value'] = 'DE';
 
-        $html = html_string(capture(static fn () => \acf_render_field($field)));
+        $html = html_string(self::outputOf(static fn () => \acf_render_field($field)));
 
         $this->assertSame("\u{1F1E9}\u{1F1EA}\u{00A0}\u{00A0}Allemagne", $html->first_by_selector('option[value="DE"]')->text());
     }
@@ -39,9 +38,9 @@ final class AdminLocaleTest extends TestCase
     {
         $field = $this->registerField();
 
-        $html = capture(fn () => $this->fieldType()->render_field_settings($field));
+        $html = self::outputOf(fn () => $this->fieldType()->render_field_settings($field));
 
-        $this->assertStringContainsString('DE : Allemagne', (string) $html);
+        $this->assertStringContainsString('DE : Allemagne', $html);
     }
 
     public function testFormattedValuesKeepTheSiteLanguage(): void
