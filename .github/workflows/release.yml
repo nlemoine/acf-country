@@ -55,8 +55,13 @@ jobs:
             || { echo "::error::bundle autoload marker replacement failed"; exit 1; }
           php -l dist/acf-country/acf-country.php
           (cd dist && zip -rq ../acf-country.zip acf-country)
-      - name: Upload the ZIP to the release
+      # Releases are immutable once published: release-please creates a draft, published once the ZIP is attached.
+      # Git Updater installs the ZIP (Release Asset: true), so a published release without it would not load.
+      - name: Upload the ZIP and publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.release.outputs.tag_name }}
-        run: gh release upload "$TAG" acf-country.zip --clobber
+        run: |
+          gh release upload "$TAG" acf-country.zip --clobber
+          gh release edit "$TAG" --draft=false

@@ -5,7 +5,8 @@
       "release-type": "php",
       "bump-minor-pre-major": false,
       "bump-patch-for-minor-pre-major": false,
-      "draft": false,
+      "draft": true,
+      "force-tag-creation": true,
       "prerelease": false,
       "extra-files": [
         "acf-country.php"
