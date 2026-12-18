@@ -89,7 +89,7 @@ add_filter('acf/country/countries', static function (array $countries): array {
 });
 ```
 
-The filter also receives the locale of the list as a second argument. Admin screens use the language of the logged-in user, while values returned by `get_field()` use the site language.
+The filter also receives the locale of the list as a second argument. Admin screens use the language of the logged-in user, while values returned by `get_field()` and the REST API use the site language, so return the same codes for every locale: only the names should depend on it.
 
 A stored code that is no longer in the list stays selected when the post is edited, so saving keeps it. The REST API only accepts listed codes.
 
